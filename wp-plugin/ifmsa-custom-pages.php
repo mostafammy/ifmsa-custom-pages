@@ -27,8 +27,9 @@ define( 'IFMSA_CP_GITHUB_REPO', 'mostafammy/ifmsa-custom-pages' );
  */
 function ifmsa_cp_get_routes() {
 	$routes = array(
-		'test-modern' => 'dist/test-modern/index.html',
-		// Enable the front page only after verifying on /test-modern/:
+		'test-modern'  => 'dist/test-modern/index.html',
+		'home-preview' => 'dist/home-preview/index.html',
+		// Enable the front page only after reviewing /home-preview/:
 		// '__front_page__' => 'dist/index.html',
 	);
 

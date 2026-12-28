@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ifmsa-blue: #2f5aae;
+  --color-ifmsa-blue-dark: #224387;
+  --color-ifmsa-ink: #272626;
+  --color-ifmsa-surface: #f4f5f7;
+  --color-ifmsa-purple: #9463ae;
+  --color-ifmsa-coral: #be574b;
+}
+
 /* WordPress admin bar offset for fixed headers */
 body.admin-bar .wp-fixed-header {
   top: 46px;
