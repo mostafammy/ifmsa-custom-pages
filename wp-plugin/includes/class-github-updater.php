@@ -262,5 +262,10 @@ class IFMSA_CP_GitHub_Updater {
 
 		// Safe no-op if LiteSpeed Cache is inactive.
 		do_action( 'litespeed_purge_all' );
+
+		// Safe no-op if WP-Optimize page cache is inactive.
+		if ( function_exists( 'wpo_cache_flush' ) ) {
+			wpo_cache_flush();
+		}
 	}
 }

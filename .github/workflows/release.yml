@@ -50,4 +50,3 @@ jobs:
           files: ifmsa-custom-pages.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
-          fail_on_published_release: true

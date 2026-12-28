@@ -25,7 +25,10 @@ class IFMSA_CP_Route_Bridge {
 	 */
 	public static function init() {
 		add_filter( 'template_include', array( __CLASS__, 'intercept_template' ), 99 );
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'isolate_styles' ), 999 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'isolate_assets' ), 9999 );
+		add_action( 'wp_print_styles', array( __CLASS__, 'isolate_styles' ), 9999 );
+		add_action( 'wp_print_scripts', array( __CLASS__, 'isolate_scripts' ), 9999 );
+		add_action( 'wp_print_footer_scripts', array( __CLASS__, 'isolate_assets' ), 1 );
 	}
 
 	/**
@@ -118,9 +121,24 @@ class IFMSA_CP_Route_Bridge {
 	}
 
 	/**
-	 * Dequeue conflicting theme and page builder styles on intercepted routes only.
+	 * Run both style and script allowlist isolation on intercepted Astro routes.
 	 *
-	 * Preserves admin-bar, dashicons, and all scripts (including analytics).
+	 * @return void
+	 */
+	public static function isolate_assets() {
+		if ( null === self::resolve_route_file() ) {
+			return;
+		}
+
+		self::isolate_styles();
+		self::isolate_scripts();
+	}
+
+	/**
+	 * Strip all WordPress theme and plugin stylesheets on intercepted routes only.
+	 *
+	 * Keeps only admin-bar and dashicons when a user is logged in. Astro's own
+	 * compiled stylesheet lives in the static HTML and is unaffected.
 	 *
 	 * @return void
 	 */
@@ -129,65 +147,92 @@ class IFMSA_CP_Route_Bridge {
 			return;
 		}
 
-		$preserved_handles = array(
-			'admin-bar',
-			'dashicons',
-		);
-
-		$blocked_src_fragments = array(
-			'/wp-content/themes/',
-			'/themify-builder/',
-			'/otter-blocks/',
-			'/wp-includes/css/dist/block-library/',
-		);
+		$allowed_handles = array();
+		if ( is_user_logged_in() ) {
+			$allowed_handles = array(
+				'admin-bar',
+				'dashicons',
+			);
+		}
 
 		global $wp_styles;
-		if ( isset( $wp_styles ) && is_object( $wp_styles ) && isset( $wp_styles->registered ) && is_array( $wp_styles->registered ) ) {
-			$handles_to_check = array_keys( $wp_styles->registered );
-			if ( isset( $wp_styles->queue ) && is_array( $wp_styles->queue ) ) {
-				$handles_to_check = array_unique( array_merge( $handles_to_check, $wp_styles->queue ) );
+		if ( ! isset( $wp_styles ) || ! is_object( $wp_styles ) || ! isset( $wp_styles->queue ) || ! is_array( $wp_styles->queue ) ) {
+			return;
+		}
+
+		$queue = array_values( $wp_styles->queue );
+		foreach ( $queue as $handle ) {
+			if ( in_array( $handle, $allowed_handles, true ) ) {
+				continue;
+			}
+			wp_dequeue_style( $handle );
+		}
+	}
+
+	/**
+	 * Strip all unused WordPress theme and plugin scripts on intercepted routes only.
+	 *
+	 * Preserves MonsterInsights / Google Analytics and admin-bar (when logged in).
+	 *
+	 * @return void
+	 */
+	public static function isolate_scripts() {
+		if ( null === self::resolve_route_file() ) {
+			return;
+		}
+
+		$allowed_handles = array();
+		if ( is_user_logged_in() ) {
+			$allowed_handles[] = 'admin-bar';
+		}
+
+		$allowed_src_fragments = array(
+			'googletagmanager.com',
+			'google-analytics.com',
+			'google-analytics-for-wordpress',
+		);
+
+		global $wp_scripts;
+		if ( ! isset( $wp_scripts ) || ! is_object( $wp_scripts ) || ! isset( $wp_scripts->queue ) || ! is_array( $wp_scripts->queue ) ) {
+			return;
+		}
+
+		// Keep any dependency of an explicitly allowed handle (e.g. admin-bar).
+		$expanded_allowed = $allowed_handles;
+		foreach ( $allowed_handles as $handle ) {
+			if ( isset( $wp_scripts->registered[ $handle ]->deps ) && is_array( $wp_scripts->registered[ $handle ]->deps ) ) {
+				$expanded_allowed = array_merge( $expanded_allowed, $wp_scripts->registered[ $handle ]->deps );
+			}
+		}
+
+		$queue = array_values( $wp_scripts->queue );
+		foreach ( $queue as $handle ) {
+			if ( in_array( $handle, $expanded_allowed, true ) ) {
+				continue;
 			}
 
-			foreach ( $handles_to_check as $handle ) {
-				if ( in_array( $handle, $preserved_handles, true ) ) {
-					continue;
-				}
+			if ( 0 === strpos( (string) $handle, 'monsterinsights-' ) ) {
+				continue;
+			}
 
-				if ( ! isset( $wp_styles->registered[ $handle ] ) ) {
-					continue;
-				}
+			$src = '';
+			if ( isset( $wp_scripts->registered[ $handle ]->src ) ) {
+				$src = (string) $wp_scripts->registered[ $handle ]->src;
+			}
 
-				$src = isset( $wp_styles->registered[ $handle ]->src ) ? (string) $wp_styles->registered[ $handle ]->src : '';
-				if ( '' === $src ) {
-					continue;
-				}
-
-				foreach ( $blocked_src_fragments as $fragment ) {
+			$keep = false;
+			if ( '' !== $src ) {
+				foreach ( $allowed_src_fragments as $fragment ) {
 					if ( false !== strpos( $src, $fragment ) ) {
-						wp_dequeue_style( $handle );
-						wp_deregister_style( $handle );
+						$keep = true;
 						break;
 					}
 				}
 			}
-		}
 
-		$fallback_handles = array(
-			'neve-style',
-			'themify-builder-style',
-			'otter-blocks',
-			'wp-block-library',
-			'wp-block-library-theme',
-			'global-styles',
-			'classic-theme-styles',
-		);
-
-		foreach ( $fallback_handles as $handle ) {
-			if ( in_array( $handle, $preserved_handles, true ) ) {
-				continue;
+			if ( ! $keep ) {
+				wp_dequeue_script( $handle );
 			}
-			wp_dequeue_style( $handle );
-			wp_deregister_style( $handle );
 		}
 	}
 }
