@@ -97,5 +97,15 @@ if ( ! empty( $ifmsa_cp_wp_classes ) && is_array( $ifmsa_cp_wp_classes ) ) {
 $ifmsa_cp_html = str_replace( '<!-- WP_HEAD -->', $ifmsa_cp_head, $ifmsa_cp_html );
 $ifmsa_cp_html = str_replace( '<!-- WP_FOOTER -->', $ifmsa_cp_footer, $ifmsa_cp_html );
 
+// Prevent Themify Builder's post-output lazy-loader from replacing Astro <img> tags with blurred SVG placeholders.
+$ifmsa_cp_no_tf_lazy = preg_replace(
+	'/<img\b(?![^>]*\bdata-tf-not-load\b)/i',
+	'<img data-tf-not-load',
+	$ifmsa_cp_html
+);
+if ( null !== $ifmsa_cp_no_tf_lazy ) {
+	$ifmsa_cp_html = $ifmsa_cp_no_tf_lazy;
+}
+
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Compiled static HTML + wp_head()/wp_footer() output.
 echo $ifmsa_cp_html;
