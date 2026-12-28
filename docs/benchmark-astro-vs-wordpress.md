@@ -47,6 +47,26 @@ Astro Page        ██                                                 28.0 KB
 
 ---
 
+## Homepage Media Optimization Impact (`v0.1.4` — 16.8 MB → 169 KB, ~100× Lighter)
+
+While auditing the live IFMSA-Egypt homepage (`https://www.ifmsa-egypt.org.eg/`) for the `v0.1.4` Astro redesign, two **uncompressed multi-megabyte PNGs** (`IMG_7005.png` and `IMG_0836.png`) were found dragging down the feature card section. Converting them to resized local WebPs inside `src/assets/` and switching the remaining three photos to existing `.webp` variants reduced total hero, split, and card media weight from **`16.8 MB` down to `169 KB`**.
+
+| Image | Live WordPress | New Astro Build (`v0.1.4`) | Savings |
+|---|---|---|---|
+| `IMG_7005.png` (Standing Committees) | `7,298 KB` | **`24 KB` WebP** (`src/assets/standing-committees.webp`) | **99.7%** |
+| `IMG_0836.png` (Exchange) | `8,471 KB` | **`29 KB` WebP** (`src/assets/exchange.webp`) | **99.7%** |
+| `2cfbf3a0-441c-4dd8-bb1e-69bb17732a9e.png` (Support Divisions) | `843 KB` | **`39 KB` `.webp`** | **95.4%** |
+| `cover-final-1024x505-1603x763.png` (Hero visual) | `99 KB` | **`32 KB` `.webp`** | **67.7%** |
+| `IMG_2216-1024x683-689x372.jpeg` (Who we are) | `110 KB` | **`45 KB` `.webp`** | **59.1%** |
+| **Total** | **`16.8 MB`** | **`169 KB`** | **~100× lighter** |
+
+**Combined real-world impact on Egyptian mobile networks (3G/4G):**
+- Eliminates **~16.6 MB** of wasted image downloads before the page finishes painting.
+- Pairs with the **96.1% reduction in site-hosted code** (`726.3 KB` → `28.0 KB` gzipped on `/test-modern/`), **98.0% less first-party JS**, and **89% fewer HTTP requests** (`46` → `5`).
+- Partner logos load cleanly in full color at native small dimensions (`max-h-16 sm:max-h-20`), lazy-loaded below the fold.
+
+---
+
 ## Key Talking Points (and One Honest Note)
 
 1. **Before vs. After Caching solves the server wait (~5.5–6.8× faster):** Enabling **WP-Optimize Page Cache** cut server TTFB from **`1.2s–1.6s`** down to **`~0.24s`** across *all* pages. Putting **Cloudflare** in front later would drop cached TTFB further to **`~0.03s–0.08s`** globally.
