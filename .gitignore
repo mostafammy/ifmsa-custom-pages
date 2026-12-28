@@ -4,3 +4,4 @@ wp-plugin/dist/
 build/
 *.zip
 .DS_Store
+.agents/
