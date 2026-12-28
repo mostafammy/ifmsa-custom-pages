@@ -11,16 +11,16 @@ Standalone WordPress plugin that serves compiled **Astro + Tailwind CSS v4** sta
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Visit the local preview (including `/` and `/test-modern/`).
+Visit the local preview (including `/`, `/home-preview/`, and `/test-modern/`).
 
 To test the exact production build locally:
 
 ```bash
-npm run build:prod
+pnpm build:prod
 ```
 
 Compiled output is written to `wp-plugin/dist/` (git-ignored) with asset URLs prefixed to `/wp-content/plugins/ifmsa-custom-pages/dist/assets/...`.

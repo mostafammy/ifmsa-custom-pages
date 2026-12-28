@@ -178,14 +178,14 @@ Measured live against `https://www.ifmsa-egypt.org.eg/` (cached TTFB = 3-run ave
 ## 6. Standard Agent Workflows
 
 ### A. Local Development
-- Local toolchain verified on this Mac: Node `v24.21.0`, npm `11.19.0`, PHP `8.6.1` (`/opt/homebrew/bin/php` via Homebrew — **no XAMPP/MAMP needed**), `git`, `zip`, `gh` (logged in as `mostafammy`).
+- Local toolchain verified on this Mac: Node `v24.21.0`, **pnpm `12.5.1`** *(default package manager — do NOT use `npm`)*, PHP `8.6.1` (`/opt/homebrew/bin/php` via Homebrew — **no XAMPP/MAMP needed**), `git`, `zip`, `gh` (logged in as `mostafammy`).
 - Start dev server:
   ```bash
-  npm run dev
+  pnpm dev
   ```
 - Production build preview:
   ```bash
-  npm run build:prod
+  pnpm build:prod
   ```
 
 ### B. Adding & Migrating a New Page
@@ -248,7 +248,7 @@ Run **all 3 checks** locally before every `git tag`:
 
 1. **Production Astro Build & Asset Prefix Check:**
    ```bash
-   NODE_ENV=production npm run build
+   NODE_ENV=production pnpm run build
    grep -q '/wp-content/plugins/ifmsa-custom-pages/dist/assets/' wp-plugin/dist/test-modern/index.html && echo "OK: asset prefix verified"
    ```
 2. **PHP Syntax Lint (Every File):**
@@ -279,4 +279,5 @@ Run **all 3 checks** locally before every `git tag`:
 - **NEVER** switch the updater to `zipball_url` — always use the `ifmsa-custom-pages.zip` release asset.
 - **NEVER** change `ifmsa-custom-pages/` top-level ZIP folder name — WordPress requires it to overwrite in place.
 - **NEVER** leave `load-update-core.php` in place of `admin_init` (priority `1`) for `force-check` transient clearing.
+- **ALWAYS** use `pnpm` (never `npm` or `package-lock.json`) for installs, scripts, and CI.
 - **ALWAYS** use `array()` syntax in PHP, `strpos(...) !== false`, `0 === strpos(...)`, and `if ( ! defined( 'ABSPATH' ) ) { exit; }` at the top of every PHP file.
