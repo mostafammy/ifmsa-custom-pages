@@ -19,6 +19,13 @@ class IFMSA_CP_GitHub_Updater {
 	const TRANSIENT_KEY = 'ifmsa_cp_gh_release';
 
 	/**
+	 * Transient key for caching a short diagnostic status string for wp-admin.
+	 *
+	 * @var string
+	 */
+	const STATUS_TRANSIENT_KEY = 'ifmsa_cp_gh_status';
+
+	/**
 	 * Expected release asset filename attached to each GitHub Release.
 	 *
 	 * @var string
@@ -41,18 +48,45 @@ class IFMSA_CP_GitHub_Updater {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check_for_update' ), 10, 4 );
 		add_filter( 'plugins_api', array( __CLASS__, 'plugin_info' ), 10, 3 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'on_upgrader_complete' ), 10, 2 );
-		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_clear_cache_on_force_check' ) );
+		add_action( 'admin_init', array( __CLASS__, 'maybe_clear_cache_on_force_check' ), 1 );
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'add_plugin_row_status' ), 10, 2 );
 	}
 
 	/**
 	 * Clear cached release data when the admin clicks "Check again" on the Updates screen.
 	 *
+	 * Runs on admin_init (priority 1) so the cache is cleared before wp_update_plugins() fires.
+	 *
 	 * @return void
 	 */
 	public static function maybe_clear_cache_on_force_check() {
-		if ( ! empty( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		global $pagenow;
+		if ( 'update-core.php' === $pagenow && ! empty( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			delete_transient( self::TRANSIENT_KEY );
+			delete_transient( self::STATUS_TRANSIENT_KEY );
 		}
+	}
+
+	/**
+	 * Display a concise 1-line GitHub updater status note on Plugins -> Installed Plugins.
+	 *
+	 * @param string[] $links Existing row meta links.
+	 * @param string   $file  Plugin basename relative to plugins directory.
+	 * @return string[]
+	 */
+	public static function add_plugin_row_status( $links, $file ) {
+		if ( IFMSA_CP_BASENAME !== $file ) {
+			return $links;
+		}
+
+		$status = get_transient( self::STATUS_TRANSIENT_KEY );
+		if ( ! is_string( $status ) || '' === $status ) {
+			$status = 'Not checked yet (click Dashboard -> Updates -> Check again)';
+		}
+
+		$links[] = '<span>' . esc_html( 'GitHub updater: ' . $status ) . '</span>';
+
+		return $links;
 	}
 
 	/**
@@ -83,12 +117,18 @@ class IFMSA_CP_GitHub_Updater {
 
 		if ( is_wp_error( $response ) ) {
 			set_transient( self::TRANSIENT_KEY, 'error', 5 * MINUTE_IN_SECONDS );
+			set_transient( self::STATUS_TRANSIENT_KEY, 'WP_Error: ' . $response->get_error_message(), 6 * HOUR_IN_SECONDS );
 			return null;
 		}
 
-		$code = wp_remote_retrieve_response_code( $response );
-		if ( 200 !== (int) $code ) {
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code ) {
 			set_transient( self::TRANSIENT_KEY, 'error', 5 * MINUTE_IN_SECONDS );
+			$msg = 'GitHub API HTTP ' . $code;
+			if ( 403 === $code ) {
+				$msg .= ' (likely shared-IP rate limit)';
+			}
+			set_transient( self::STATUS_TRANSIENT_KEY, $msg, 6 * HOUR_IN_SECONDS );
 			return null;
 		}
 
@@ -97,10 +137,12 @@ class IFMSA_CP_GitHub_Updater {
 
 		if ( ! is_object( $release ) || empty( $release->tag_name ) ) {
 			set_transient( self::TRANSIENT_KEY, 'error', 5 * MINUTE_IN_SECONDS );
+			set_transient( self::STATUS_TRANSIENT_KEY, 'Invalid JSON response from GitHub API', 6 * HOUR_IN_SECONDS );
 			return null;
 		}
 
 		set_transient( self::TRANSIENT_KEY, $release, 6 * HOUR_IN_SECONDS );
+		set_transient( self::STATUS_TRANSIENT_KEY, 'OK — latest release ' . (string) $release->tag_name, 6 * HOUR_IN_SECONDS );
 
 		return $release;
 	}

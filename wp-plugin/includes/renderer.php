@@ -28,6 +28,28 @@ ob_start();
 wp_footer();
 $ifmsa_cp_footer = ob_get_clean();
 
+// Strip late Themify Builder stylesheets echoed directly outside wp_enqueue_style().
+$ifmsa_cp_strip_themify_css = function ( $markup ) {
+	$cleaned = preg_replace_callback(
+		'/<link\b[^>]*>/i',
+		function ( $matches ) {
+			$tag = $matches[0];
+			if (
+				preg_match( '/\brel=["\']stylesheet["\']/i', $tag ) &&
+				( false !== strpos( $tag, 'themify-concate' ) || false !== strpos( $tag, '/themify-builder/' ) )
+			) {
+				return '';
+			}
+			return $tag;
+		},
+		$markup
+	);
+	return null !== $cleaned ? $cleaned : $markup;
+};
+
+$ifmsa_cp_head   = $ifmsa_cp_strip_themify_css( $ifmsa_cp_head );
+$ifmsa_cp_footer = $ifmsa_cp_strip_themify_css( $ifmsa_cp_footer );
+
 // Strip Astro's dev-only title tag so Yoast SEO remains the single source of truth.
 $ifmsa_cp_stripped = preg_replace(
 	'/<!--\s*WP_TITLE_START\s*-->.*?<!--\s*WP_TITLE_END\s*-->/is',
