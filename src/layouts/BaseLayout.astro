@@ -8,7 +8,7 @@ interface Props {
   currentPath?: string;
 }
 
-const { title = 'IFMSA Egypt', currentPath = '/' } = Astro.props;
+const { title = 'IFMSA-Egypt', currentPath = '/' } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,12 +16,24 @@ const { title = 'IFMSA Egypt', currentPath = '/' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <!-- WP_TITLE_START --><title>{title}</title><!-- WP_TITLE_END -->
     <!-- WP_HEAD -->
   </head>
-  <body class="antialiased bg-white text-slate-900 min-h-screen flex flex-col">
+  <body class="antialiased font-sans bg-white text-ifmsa-ink min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-ifmsa-black focus:text-white focus:text-sm focus:font-semibold focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+    >
+      Skip to content
+    </a>
     <Navbar currentPath={currentPath} />
-    <main class="flex-1 pt-16">
+    <main id="main-content" class="flex-1 pt-[72px]">
       <slot />
     </main>
     <Footer />

@@ -1,12 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ifmsa-blue: #2f5aae;
-  --color-ifmsa-blue-dark: #224387;
-  --color-ifmsa-ink: #272626;
-  --color-ifmsa-surface: #f4f5f7;
-  --color-ifmsa-purple: #9463ae;
-  --color-ifmsa-coral: #be574b;
+  /* Official IFMSA-Egypt Corporate Identity Manual (Oct 2022) */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+
+  --color-ifmsa-red: #B71F24;
+  --color-ifmsa-red-dark: #8E1519;
+  --color-ifmsa-red-deep: #5E0C10;
+  --color-ifmsa-black: #0D0D0F;
+  --color-ifmsa-ink: #1C1B1B;
+  --color-ifmsa-surface: #F5F4F2;
+
+  /* Official Standing Committees Palette */
+  --color-sc-scoph: #F47D3B;
+  --color-sc-scome: #100016;
+  --color-sc-scora: #BD202A;
+  --color-sc-scorp: #5F903F;
+  --color-sc-scope: #0181C1;
+  --color-sc-score: #2E4A9C;
 }
 
 /* WordPress admin bar offset for fixed headers */
@@ -17,5 +29,44 @@ body.admin-bar .wp-fixed-header {
 @media (min-width: 783px) {
   body.admin-bar .wp-fixed-header {
     top: 32px;
+  }
+}
+
+/* One-time hero entrance animation */
+@keyframes ifmsa-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ifmsa-hero-enter {
+  animation: ifmsa-hero-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ifmsa-hero-enter-delay-1 {
+  animation: ifmsa-hero-enter 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ifmsa-hero-enter-delay-2 {
+  animation: ifmsa-hero-enter 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifmsa-hero-enter,
+  .ifmsa-hero-enter-delay-1,
+  .ifmsa-hero-enter-delay-2 {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
