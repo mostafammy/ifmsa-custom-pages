@@ -1,0 +1,53 @@
+name: Build & Release WordPress Plugin
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro static output
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+      - name: Stamp plugin version from git tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i "s/^\( \* Version:[[:space:]]*\).*/\1${VERSION}/" wp-plugin/ifmsa-custom-pages.php
+          sed -i "s/define( 'IFMSA_CP_VERSION', '[^']*' );/define( 'IFMSA_CP_VERSION', '${VERSION}' );/" wp-plugin/ifmsa-custom-pages.php
+
+      - name: Verify PHP syntax
+        run: find wp-plugin -name "*.php" -exec php -l {} \;
+
+      - name: Package WordPress plugin ZIP
+        run: |
+          mkdir -p build/ifmsa-custom-pages
+          cp -r wp-plugin/* build/ifmsa-custom-pages/
+          cd build && zip -r ../ifmsa-custom-pages.zip ifmsa-custom-pages
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ifmsa-custom-pages.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          fail_on_published_release: true

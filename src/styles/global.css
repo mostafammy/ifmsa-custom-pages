@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* WordPress admin bar offset for fixed headers */
+body.admin-bar .wp-fixed-header {
+  top: 46px;
+}
+
+@media (min-width: 783px) {
+  body.admin-bar .wp-fixed-header {
+    top: 32px;
+  }
+}

@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  currentPath?: string;
+}
+
+const { title = 'IFMSA Egypt', currentPath = '/' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- WP_TITLE_START --><title>{title}</title><!-- WP_TITLE_END -->
+    <!-- WP_HEAD -->
+  </head>
+  <body class="antialiased bg-white text-slate-900 min-h-screen flex flex-col">
+    <Navbar currentPath={currentPath} />
+    <main class="flex-1 pt-16">
+      <slot />
+    </main>
+    <Footer />
+    <!-- WP_FOOTER -->
+  </body>
+</html>
