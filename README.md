@@ -1,5 +1,7 @@
 # IFMSA Custom Pages
 
+> **For AI coding agents & maintainers:** Read [AGENTS.md](./AGENTS.md) first for production constraints (WP 6.4.15, Apache, strict PHP 7.4+), asset isolation details, live benchmarks, and mandatory verification checklists.
+
 Standalone WordPress plugin that serves compiled **Astro + Tailwind CSS v4** static pages on explicitly allowlisted routes for [IFMSA Egypt](https://www.ifmsa-egypt.org.eg/), while leaving `Neve`, WooCommerce, The Events Calendar, Certificate Verification, Yoast SEO, MonsterInsights, and all unmigrated pages untouched.
 
 - **Deployment:** `wp-admin`-only via public GitHub Releases (zero tokens, zero SFTP/SSH)
