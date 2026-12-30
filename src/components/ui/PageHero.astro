@@ -31,6 +31,8 @@ interface Props {
   logoAlt?: string;
   stats?: StatItem[];
   foundedBadge?: string;
+  transitionLogoName?: string;
+  transitionBarName?: string;
 }
 
 const {
@@ -44,6 +46,8 @@ const {
   logoAlt = title,
   stats = [],
   foundedBadge,
+  transitionLogoName,
+  transitionBarName,
 } = Astro.props;
 
 const themeStyles: Record<HeroTheme, { bg: string; eyebrow: string; rule: string; divider: string }> = {
@@ -92,9 +96,23 @@ const themeStyles: Record<HeroTheme, { bg: string; eyebrow: string; rule: string
 };
 
 const st = themeStyles[theme];
+
+function isAnimatableStat(value: string): boolean {
+  const trimmed = value.trim();
+  // Skip 4-digit years like "1969" or ranges like "2020–2025" or text strings like "4 Weeks"
+  if (/^\d{4}$/.test(trimmed)) return false;
+  return /^[0-9,.]+[+MKBmkb%]*$/.test(trimmed);
+}
 ---
 
 <section class:list={['relative overflow-hidden text-white', st.bg]}>
+  {transitionBarName && (
+    <div
+      class="absolute top-0 left-0 right-0 h-1 bg-white/35"
+      style={`view-transition-name: ${transitionBarName}`}
+      aria-hidden="true"
+    ></div>
+  )}
   <!-- Subtle architectural grid -->
   <div
     class="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -102,7 +120,7 @@ const st = themeStyles[theme];
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute -right-32 -top-32 w-[480px] h-[480px] rounded-full bg-white/10 blur-3xl"
+    class="ifmsa-ambient-orb pointer-events-none absolute -right-32 -top-32 w-[480px] h-[480px] rounded-full bg-white/10 blur-3xl"
     aria-hidden="true"
   ></div>
 
@@ -148,10 +166,12 @@ const st = themeStyles[theme];
         </div>
 
         <h1 class="mt-5 text-3xl sm:text-4xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-white">
-          {title}
+          <span class="ifmsa-line-mask">
+            <span class="ifmsa-line-rise">{title}</span>
+          </span>
         </h1>
 
-        <p class="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+        <p class="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl ifmsa-hero-enter-delay-1">
           {lead}
         </p>
 
@@ -159,8 +179,11 @@ const st = themeStyles[theme];
       </div>
 
       {logoUrl && (
-        <div class="lg:col-span-4 flex lg:justify-end ifmsa-hero-enter-delay-1">
-          <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-2xl bg-white p-6 shadow-2xl shadow-black/30 ring-1 ring-white/25 flex items-center justify-center">
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <div
+            class="ifmsa-media-settle w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-2xl bg-white p-6 shadow-2xl shadow-black/30 ring-1 ring-white/25 flex items-center justify-center"
+            style={transitionLogoName ? `view-transition-name: ${transitionLogoName}` : undefined}
+          >
             <img
               src={logoUrl}
               alt={logoAlt}
@@ -178,7 +201,10 @@ const st = themeStyles[theme];
       <div class:list={['mt-10 sm:mt-14 pt-8 border-t grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8 ifmsa-hero-enter-delay-2', st.divider]}>
         {stats.map((stat) => (
           <div class="flex flex-col">
-            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+            <span
+              class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white tabular-nums"
+              data-count-up={isAnimatableStat(stat.value) ? stat.value : undefined}
+            >
               {stat.value}
             </span>
             <span class="mt-1 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-white/80">

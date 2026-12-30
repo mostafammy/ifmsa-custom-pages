@@ -7,6 +7,7 @@ export interface DivisionData {
   tagline: string;
   logoUrl: string;
   founded?: string;
+  stats?: { value: string; label: string }[];
   shortDescription: string;
   brief: string;
   vision: string;
@@ -107,6 +108,12 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
     tagline: 'Driving quality, impact assessment, and excellence across every activity.',
     logoUrl:
       'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/PSD-Logo-Vertical-1-194x197.png',
+    stats: [
+      { value: '3.0M+', label: 'Combined Reach (21–22)' },
+      { value: '15,000+', label: 'Members Capacitated' },
+      { value: '450+', label: 'Local & National Sessions' },
+      { value: '3', label: 'International Awards' },
+    ],
     shortDescription:
       'Responsible for IFMSA-Egypt’s Focus Areas and Projects development, ensuring high-quality activities management nationwide.',
     brief:
@@ -125,6 +132,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Better Medical Education',
             tag: '844,220 Reach',
+            reachPercent: 100,
             summary: 'Highlight: Beyond Accreditation Activity',
             bullets: [
               'Total reach: 844,220',
@@ -136,6 +144,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Gender-Based Violence & Gender Equity',
             tag: '471,825 Reach',
+            reachPercent: 56,
             summary: 'Highlight: 16 Days of Activism',
             bullets: [
               'Total reach: 471,825',
@@ -147,6 +156,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Non-Communicable Diseases',
             tag: '362,146 Reach',
+            reachPercent: 43,
             summary: 'Highlight: World Kidney Day',
             bullets: [
               'Total reach: 362,146',
@@ -158,6 +168,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Reproductive Health',
             tag: '315,311 Reach',
+            reachPercent: 37,
             summary: 'Highlight: CSE Camp',
             bullets: [
               'Total reach: 315,311',
@@ -169,6 +180,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Bridging Gaps in Health',
             tag: '199,460 Reach',
+            reachPercent: 24,
             summary: 'Highlight: Climate Change & Health WHO Workshop',
             bullets: [
               'Total reach: 199,460',
@@ -180,6 +192,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'HIV/AIDS & Other STIs',
             tag: '90,150 Reach',
+            reachPercent: 11,
             summary: 'Highlight: Counseling Workshop',
             bullets: [
               'Total reach: 90,150',
@@ -191,6 +204,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Skilled Medical Practitioners',
             tag: '53,150 Reach',
+            reachPercent: 7,
             summary: 'Highlight: From Body to Soul',
             bullets: [
               'Total reach: 53,150',
@@ -202,6 +216,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Health Equity',
             tag: '30,000 Reach',
+            reachPercent: 4,
             summary: 'Expanding equitable healthcare literacy across local communities.',
             bullets: [
               'Total reach: 30,000',
@@ -220,6 +235,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Mental Health',
             tag: '250,000 Reach',
+            reachPercent: 100,
             summary: 'Highlight: Mental Health – WHO Workshop',
             bullets: [
               'Total reach: 250,000',
@@ -231,6 +247,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Together Against Stigma (TAS)',
             tag: '121,200 Reach',
+            reachPercent: 48,
             summary: 'Highlight: TAS Workshop',
             bullets: [
               'Total reach: 121,200',
@@ -242,6 +259,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Anti-FGM',
             tag: '113,959 Reach',
+            reachPercent: 46,
             summary: 'Highlight: Anti-FGM Summit',
             bullets: [
               'Total reach: 113,959',
@@ -253,6 +271,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Family Planning',
             tag: '99,500 Reach',
+            reachPercent: 40,
             summary: 'Highlight: Family Planning TOT',
             bullets: [
               'Total reach: ~99,500',
@@ -264,6 +283,7 @@ export const SUPPORT_DIVISIONS: DivisionData[] = [
           {
             title: 'Evidence-Based Medicine',
             tag: '24,550 Reach',
+            reachPercent: 10,
             summary: 'Advancing clinical appraisal and open-access literacy.',
             bullets: [
               'Total reach: 24,550',

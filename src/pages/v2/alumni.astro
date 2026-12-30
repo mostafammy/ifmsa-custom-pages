@@ -3,8 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import AlumniTabs from '../../components/ui/AlumniTabs.astro';
 import { ALUMNI_TERMS } from '../../data/alumni';
+import { TEAM_2025_2026 } from '../../data/about';
 
 const totalAlumni = ALUMNI_TERMS.reduce((sum, term) => sum + term.totalMembers, 0);
+const currentCount = TEAM_2025_2026.reduce((sum, g) => sum + g.members.length, 0);
 ---
 
 <BaseLayout
@@ -26,10 +28,10 @@ const totalAlumni = ALUMNI_TERMS.reduce((sum, term) => sum + term.totalMembers, 
     stats={[
       { value: `${ALUMNI_TERMS.length}`, label: 'Archived Terms' },
       { value: `${totalAlumni}`, label: 'Past Officials' },
-      { value: '2020–2025', label: 'Archive Span' },
+      { value: `${totalAlumni + currentCount}`, label: 'Searchable Records' },
       { value: '1969', label: 'Legacy Since' },
     ]}
   />
 
-  <AlumniTabs terms={ALUMNI_TERMS} />
+  <AlumniTabs terms={ALUMNI_TERMS} currentTermGroups={TEAM_2025_2026} />
 </BaseLayout>

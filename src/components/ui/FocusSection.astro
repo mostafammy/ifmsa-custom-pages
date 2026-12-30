@@ -48,18 +48,29 @@ const {
         {items.map((item, idx) => (
           <details
             open={idx < 2}
+            data-reveal
+            style={`--reveal-delay: ${Math.min(idx * 45, 315)}ms`}
             class="group bg-white rounded-2xl border border-neutral-200/90 shadow-xs overflow-hidden transition-shadow hover:shadow-md"
           >
             <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ifmsa-red focus-visible:ring-inset">
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 {item.tag && (
-                  <span class:list={['inline-block text-[11px] font-bold uppercase tracking-[0.12em] mb-1', accentTextClass]}>
+                  <span class:list={['inline-block text-[11px] font-bold uppercase tracking-[0.12em] mb-1 tabular-nums', accentTextClass]}>
                     {item.tag}
                   </span>
                 )}
                 <h3 class="text-base sm:text-lg font-bold text-ifmsa-ink leading-snug">
                   {item.title}
                 </h3>
+                {typeof item.reachPercent === 'number' && (
+                  <div class="mt-3 h-1.5 w-full max-w-xs rounded-full bg-neutral-200/80 overflow-hidden" aria-hidden="true">
+                    <div
+                      data-bar-fill
+                      style={`width: ${Math.max(4, Math.min(100, item.reachPercent))}%; --reveal-delay: ${Math.min(idx * 55, 330)}ms`}
+                      class:list={['h-full rounded-full', accentBarClass]}
+                    ></div>
+                  </div>
+                )}
               </div>
               <svg
                 class="ifmsa-chevron w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-200"
@@ -90,8 +101,13 @@ const {
       </div>
     ) : (
       <div class:list={['mt-10 grid gap-6', items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
-        {items.map((item) => (
-          <article class="bg-white rounded-2xl border border-neutral-200/85 p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col">
+        {items.map((item, idx) => (
+          <article
+            data-reveal
+            data-spotlight
+            style={`--reveal-delay: ${Math.min(idx * 65, 325)}ms`}
+            class="ifmsa-spotlight-light bg-white rounded-2xl border border-neutral-200/85 p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col"
+          >
             <div class="flex items-start justify-between gap-3">
               <h3 class="text-lg sm:text-xl font-extrabold tracking-tight text-ifmsa-ink leading-snug">
                 {item.title}

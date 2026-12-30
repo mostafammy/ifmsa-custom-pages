@@ -40,14 +40,16 @@ import {
   >
     <div slot="actions" class="mt-8 flex flex-wrap gap-3">
       <a
-        href="#incoming"
-        class="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-white text-[#0B2D52] text-sm font-bold hover:bg-sky-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+        href="#exchange-tracks"
+        data-select-track="incoming"
+        class="ifmsa-btn inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-white text-[#0B2D52] text-sm font-bold hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-white"
       >
         <span>Incoming to Egypt</span>
       </a>
       <a
-        href="#outgoing"
-        class="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 text-sm font-bold hover:bg-neutral-900 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+        href="#exchange-tracks"
+        data-select-track="outgoing"
+        class="ifmsa-btn inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 text-sm font-bold hover:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-white"
       >
         <span>Outgoing from Egypt</span>
       </a>
@@ -58,7 +60,7 @@ import {
   <section class="w-full bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div class="grid gap-10 lg:grid-cols-2">
-        <div>
+        <div data-reveal style="--reveal-delay: 0ms">
           <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
           <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
             Program Overview
@@ -67,7 +69,7 @@ import {
             {EXCHANGE_INTRO}
           </p>
         </div>
-        <div class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-7 sm:p-9">
+        <div data-reveal style="--reveal-delay: 90ms" class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-7 sm:p-9">
           <div class="w-12 h-1 bg-sc-score" aria-hidden="true"></div>
           <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
             History
@@ -80,7 +82,7 @@ import {
 
       <!-- SCOPE vs SCORE Mission Cards -->
       <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <article class="rounded-2xl overflow-hidden border border-sky-200/70 bg-gradient-to-br from-[#F0F8FF] to-white shadow-xs">
+        <article data-reveal data-spotlight style="--reveal-delay: 0ms" class="ifmsa-spotlight-light rounded-2xl overflow-hidden border border-sky-200/70 bg-gradient-to-br from-[#F0F8FF] to-white shadow-xs">
           <div class="h-1.5 bg-sc-scope" aria-hidden="true"></div>
           <div class="p-7 sm:p-8">
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-scope text-white text-xs font-bold tracking-wide">
@@ -95,7 +97,7 @@ import {
           </div>
         </article>
 
-        <article class="rounded-2xl overflow-hidden border border-indigo-200/70 bg-gradient-to-br from-[#F2F4FC] to-white shadow-xs">
+        <article data-reveal data-spotlight style="--reveal-delay: 90ms" class="ifmsa-spotlight-light rounded-2xl overflow-hidden border border-indigo-200/70 bg-gradient-to-br from-[#F2F4FC] to-white shadow-xs">
           <div class="h-1.5 bg-sc-score" aria-hidden="true"></div>
           <div class="p-7 sm:p-8">
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-score text-white text-xs font-bold tracking-wide">
@@ -113,8 +115,52 @@ import {
     </div>
   </section>
 
+  <!-- Interactive Incoming / Outgoing Track Switcher -->
+  <div id="exchange-tracks" class="sticky top-[72px] z-30 bg-white/95 backdrop-blur border-y border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4 flex-wrap">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">
+        Explore Exchange Track
+      </p>
+      <div
+        role="tablist"
+        aria-label="Exchange program tracks"
+        id="exchange-track-tabs"
+        class="relative inline-flex items-center p-1 rounded-full bg-ifmsa-surface"
+      >
+        <div
+          id="exchange-track-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-ifmsa-black shadow-sm transition-[transform,width] duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+          style="width: 0; transform: translateX(0);"
+        ></div>
+        <button
+          type="button"
+          role="tab"
+          id="tab-track-incoming"
+          aria-selected="true"
+          aria-controls="incoming"
+          data-track-tab="incoming"
+          class="relative z-10 min-h-[40px] px-5 rounded-full text-sm font-bold text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-scope"
+        >
+          Incoming to Egypt
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-track-outgoing"
+          aria-selected="false"
+          aria-controls="outgoing"
+          data-track-tab="outgoing"
+          class="relative z-10 min-h-[40px] px-5 rounded-full text-sm font-bold text-ifmsa-ink hover:text-sc-scope transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-scope"
+        >
+          Outgoing from Egypt
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Incoming Division -->
-  <section id="incoming" class="w-full bg-ifmsa-surface border-y border-neutral-200/75">
+  <section id="incoming" role="tabpanel" aria-labelledby="tab-track-incoming" data-track-panel="incoming" class="w-full bg-ifmsa-surface border-b border-neutral-200/75">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div class="max-w-2xl">
         <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
@@ -245,7 +291,7 @@ import {
   </section>
 
   <!-- Outgoing Division -->
-  <section id="outgoing" class="w-full bg-ifmsa-black text-white">
+  <section id="outgoing" role="tabpanel" aria-labelledby="tab-track-outgoing" data-track-panel="outgoing" hidden class="w-full bg-ifmsa-black text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div class="max-w-2xl">
         <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
@@ -260,25 +306,49 @@ import {
         </p>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        {OUTGOING_CRITERIA.map((crit) => (
-          <article class="rounded-2xl bg-white/5 border border-white/12 p-6 sm:p-7 flex flex-col">
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="text-lg font-extrabold text-white">{crit.label}</h3>
-              <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-scope text-white text-xs font-bold tabular-nums">
-                {crit.weight}
-              </span>
-            </div>
-            <ul class="mt-4 space-y-2.5 text-[14px] text-neutral-200 leading-relaxed">
-              {crit.items.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" aria-hidden="true"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+      <!-- Visual Score Weight Bar -->
+      <div class="mt-8 rounded-2xl bg-white/5 border border-white/12 p-5 sm:p-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-300 mb-3">
+          Total Selection Weight Breakdown (100% + Bonus)
+        </p>
+        <div class="flex h-3 w-full rounded-full overflow-hidden gap-0.5 bg-white/10" role="img" aria-label="60% Written Exam, 30% Oral Interview, plus 10 bonus points for extracurricular activities">
+          <div data-bar-fill class="bg-sc-scope h-full" style="width: 60%; --reveal-delay: 0ms"></div>
+          <div data-bar-fill class="bg-[#5674D6] h-full" style="width: 30%; --reveal-delay: 120ms"></div>
+          <div data-bar-fill class="bg-ifmsa-red h-full" style="width: 10%; --reveal-delay: 240ms"></div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-neutral-200">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sc-scope" aria-hidden="true"></span>Written Exam (60%)</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#5674D6]" aria-hidden="true"></span>Oral Interview (30%)</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-ifmsa-red" aria-hidden="true"></span>Extracurricular Bonus (+10 pts)</span>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {OUTGOING_CRITERIA.map((crit, idx) => {
+          const barWidth = idx === 0 ? '60%' : idx === 1 ? '30%' : '10%';
+          const barColor = idx === 0 ? 'bg-sc-scope' : idx === 1 ? 'bg-[#5674D6]' : 'bg-ifmsa-red';
+          return (
+            <article class="rounded-2xl bg-white/5 border border-white/12 p-6 sm:p-7 flex flex-col">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-extrabold text-white">{crit.label}</h3>
+                <span class:list={['inline-flex items-center px-3 py-1 rounded-full text-white text-xs font-bold tabular-nums', barColor]}>
+                  {crit.weight}
+                </span>
+              </div>
+              <div class="mt-4 h-1.5 w-full rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+                <div data-bar-fill class:list={['h-full rounded-full', barColor]} style={`width: ${barWidth}; --reveal-delay: ${idx * 100}ms`}></div>
+              </div>
+              <ul class="mt-4 space-y-2.5 text-[14px] text-neutral-200 leading-relaxed">
+                {crit.items.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
       </div>
 
       <div class="mt-10 pt-8 border-t border-white/12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -319,4 +389,69 @@ import {
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var tablist = document.getElementById('exchange-track-tabs');
+      var pill = document.getElementById('exchange-track-pill');
+      var tabs = tablist ? Array.prototype.slice.call(tablist.querySelectorAll('[data-track-tab]')) : [];
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-track-panel]'));
+      var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-select-track]'));
+      if (!tabs.length) return;
+
+      function movePill(btn) {
+        if (!pill || !btn) return;
+        pill.style.width = btn.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+      }
+
+      function selectTrack(track) {
+        var activeBtn = null;
+        tabs.forEach(function (t) {
+          var isActive = t.getAttribute('data-track-tab') === track;
+          t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          t.classList.toggle('text-white', isActive);
+          t.classList.toggle('text-ifmsa-ink', !isActive);
+          t.classList.toggle('hover:text-sc-scope', !isActive);
+          if (isActive) activeBtn = t;
+        });
+        panels.forEach(function (p) {
+          var show = p.getAttribute('data-track-panel') === track;
+          p.hidden = !show;
+          if (show) {
+            p.querySelectorAll('[data-bar-fill]').forEach(function (bar) {
+              bar.classList.remove('is-revealed');
+              void bar.offsetWidth;
+              bar.classList.add('is-revealed');
+            });
+          }
+        });
+        movePill(activeBtn);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectTrack(tab.getAttribute('data-track-tab'));
+        });
+      });
+
+      triggers.forEach(function (link) {
+        link.addEventListener('click', function () {
+          selectTrack(link.getAttribute('data-select-track'));
+        });
+      });
+
+      movePill(tabs[0]);
+      window.addEventListener('resize', function () {
+        var active = tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        movePill(active || tabs[0]);
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          var active = tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+          movePill(active || tabs[0]);
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

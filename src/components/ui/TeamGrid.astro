@@ -39,8 +39,12 @@ function getInitials(name: string): string {
           ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
       ]}>
-        {group.members.map((member) => (
-          <article class="group bg-white rounded-2xl border border-neutral-200/85 overflow-hidden shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col">
+        {group.members.map((member, idx) => (
+          <article
+            data-reveal
+            style={`--reveal-delay: ${Math.min(idx * 50, 300)}ms`}
+            class="group bg-white rounded-2xl border border-neutral-200/85 overflow-hidden shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col"
+          >
             <div class="relative aspect-[4/4.2] bg-ifmsa-surface overflow-hidden">
               {member.photo ? (
                 <img

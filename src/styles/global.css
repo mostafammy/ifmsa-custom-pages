@@ -21,7 +21,17 @@
   --color-sc-score: #2E4A9C;
 }
 
-/* Native CSS cross-document view transitions for fluid app-like navigation */
+/* Shared motion tokens (calm, crisp ease-out — zero bounce/overshoot) */
+:root {
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-slide: 240ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Native CSS cross-document view transitions + shared-element morphing */
 @view-transition {
   navigation: auto;
 }
@@ -29,7 +39,12 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 180ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--m-ease-enter);
+}
+
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--m-ease-enter);
 }
 
 .ifmsa-header-vt {
@@ -57,7 +72,7 @@ body.admin-bar .wp-fixed-header {
   }
 }
 
-/* One-time hero entrance animation */
+/* Choreographed one-time hero entrance animations */
 @keyframes ifmsa-hero-enter {
   from {
     opacity: 0;
@@ -69,16 +84,330 @@ body.admin-bar .wp-fixed-header {
   }
 }
 
+@keyframes ifmsa-line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ifmsa-media-settle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ifmsa-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.ifmsa-line-rise {
+  display: block;
+  animation: ifmsa-line-rise 650ms var(--m-ease-enter) both;
+}
+
+.ifmsa-line-rise-delay-1 {
+  animation-delay: 80ms;
+}
+
+.ifmsa-media-settle {
+  animation: ifmsa-media-settle 950ms var(--m-ease-enter) both;
+  will-change: transform;
+}
+
 .ifmsa-hero-enter {
-  animation: ifmsa-hero-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ifmsa-hero-enter 420ms var(--m-ease-enter) both;
 }
 
 .ifmsa-hero-enter-delay-1 {
-  animation: ifmsa-hero-enter 0.45s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ifmsa-hero-enter 460ms 60ms var(--m-ease-enter) both;
 }
 
 .ifmsa-hero-enter-delay-2 {
-  animation: ifmsa-hero-enter 0.45s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ifmsa-hero-enter 480ms 110ms var(--m-ease-enter) both;
+}
+
+/* Tactile micro-interaction layer (fine pointer only) */
+.ifmsa-scroll-progress {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B71F24 0%, #F47D3B 50%, #B71F24 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  z-index: 60;
+}
+
+.wp-fixed-header {
+  transition:
+    background-color 220ms var(--m-ease),
+    box-shadow 220ms var(--m-ease),
+    border-color 220ms var(--m-ease);
+}
+
+.wp-fixed-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px -12px rgba(13, 13, 15, 0.14);
+}
+
+/* Gentle ambient hero glow drift */
+@keyframes ifmsa-ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-24px, 18px, 0) scale(1.07);
+  }
+}
+
+.ifmsa-ambient-orb {
+  animation: ifmsa-ambient-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Editorial scroll reveals (strictly gated on JS arming so SSR/no-JS stays visible) */
+html.ifmsa-anim-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 650ms var(--m-ease-enter) var(--reveal-delay, 0ms),
+    transform 650ms var(--m-ease-enter) var(--reveal-delay, 0ms);
+}
+
+html.ifmsa-anim-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Proportional bar fill animation (PSD reach bars & Exchange score weights) */
+html.ifmsa-anim-ready [data-bar-fill] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 850ms var(--m-ease-enter) var(--reveal-delay, 80ms);
+}
+
+html.ifmsa-anim-ready [data-bar-fill].is-revealed {
+  transform: scaleX(1);
+}
+
+/* Interactive cursor-tracking spotlight sheen (fine pointer desktop only) */
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms var(--m-ease);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+  z-index: 2;
+}
+
+[data-spotlight].ifmsa-spotlight-light::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(183, 31, 36, 0.08),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Subtle diagonal shine sweep for primary CTAs */
+.ifmsa-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.ifmsa-btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transform: skewX(-18deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifmsa-btn-shine:hover::after {
+    left: 160%;
+    transition: left 550ms var(--m-ease);
+  }
+}
+
+/* Museum-grade partner logo bloom */
+.ifmsa-partner-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--m-ease),
+    border-color 220ms var(--m-ease),
+    box-shadow 220ms var(--m-ease);
+}
+
+.ifmsa-partner-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #B71F24;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--m-ease);
+}
+
+.ifmsa-partner-card img {
+  transition: transform 280ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifmsa-partner-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(183, 31, 36, 0.35);
+    box-shadow: 0 14px 28px -12px rgba(13, 13, 15, 0.12);
+  }
+
+  .ifmsa-partner-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .ifmsa-partner-card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.ifmsa-btn {
+  transition:
+    transform var(--m-out) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+}
+
+.ifmsa-arrow {
+  transition: transform var(--m-out) var(--m-ease);
+}
+
+.ifmsa-card-link {
+  transition:
+    transform var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    box-shadow 180ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ifmsa-btn:hover {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+
+  .ifmsa-btn:hover .ifmsa-arrow,
+  .group:hover .ifmsa-arrow {
+    transform: translateX(3px);
+    transition-duration: var(--m-in);
+  }
+
+  .ifmsa-card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -14px rgba(13, 13, 15, 0.14);
+    transition-duration: 180ms;
+  }
+}
+
+.ifmsa-btn:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Signature Moment: Scroll-scrubbed Manifesto word highlight */
+.ifmsa-word {
+  color: rgba(28, 27, 27, 0.24);
+  transition: color 220ms ease-out;
+}
+
+.ifmsa-word.is-lit {
+  color: #1C1B1B;
+}
+
+.ifmsa-word--accent.is-lit {
+  color: #B71F24;
+}
+
+/* No-JS / SSR safety: keep readable when JS has not armed manifesto */
+html:not(.ifmsa-js-manifesto) .ifmsa-word {
+  color: #1C1B1B;
+}
+
+html:not(.ifmsa-js-manifesto) .ifmsa-word--accent {
+  color: #B71F24;
+}
+
+/* Signature Moment: Film-develop archival photo reveal */
+.ifmsa-film {
+  filter: grayscale(85%) contrast(1.05) brightness(0.96);
+  transform: scale(1.03);
+  transition:
+    filter 1350ms var(--m-ease-enter),
+    transform 1350ms var(--m-ease-enter);
+}
+
+.ifmsa-film.is-developed,
+html:not(.ifmsa-js-film) .ifmsa-film {
+  filter: grayscale(0%) contrast(1) brightness(1);
+  transform: scale(1);
+}
+
+/* Smooth disclosure height animation where supported */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 260ms var(--m-ease),
+      content-visibility 260ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
 }
 
 /* Subtle disclosure chevron transition for accessible accordions */
@@ -107,10 +436,38 @@ details[open] .ifmsa-chevron {
   @view-transition {
     navigation: none;
   }
+  .ifmsa-scroll-progress {
+    display: none;
+  }
+  .ifmsa-ambient-orb,
+  .ifmsa-line-rise,
+  .ifmsa-media-settle,
   .ifmsa-hero-enter,
   .ifmsa-hero-enter-delay-1,
   .ifmsa-hero-enter-delay-2 {
     animation: none;
+    transform: none;
+  }
+  html.ifmsa-anim-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.ifmsa-anim-ready [data-bar-fill] {
+    transform: scaleX(1) !important;
+  }
+  [data-spotlight]::before,
+  .ifmsa-btn-shine::after {
+    display: none;
+  }
+  .ifmsa-word {
+    color: #1C1B1B !important;
+  }
+  .ifmsa-word--accent {
+    color: #B71F24 !important;
+  }
+  .ifmsa-film {
+    filter: none !important;
+    transform: none !important;
   }
   *,
   *::before,

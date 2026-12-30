@@ -50,6 +50,8 @@ const crossNavItems = STANDING_COMMITTEES.map((c) => ({
     ]}
     logoUrl={committee.logoUrl}
     logoAlt={`${committee.code} Official Logo`}
+    transitionLogoName={`sc-logo-${committee.slug}`}
+    transitionBarName={`sc-bar-${committee.slug}`}
   />
 
   <!-- Brief & History -->

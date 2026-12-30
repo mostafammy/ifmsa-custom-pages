@@ -115,27 +115,47 @@ const activePath = normalize(currentPath);
         })}
       </nav>
 
-      <button
-        id="ifmsa-nav-toggle"
-        type="button"
-        class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md border border-neutral-200 text-ifmsa-ink hover:border-ifmsa-red hover:text-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red transition-colors"
-        aria-controls="ifmsa-mobile-menu"
-        aria-expanded="false"
-        aria-label="Toggle navigation menu"
-      >
-        <svg
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
+      <div class="flex items-center gap-2">
+        {basePath === '/v2' && (
+          <button
+            id="ifmsa-cmd-trigger"
+            type="button"
+            aria-label="Quick search and navigation (Command K)"
+            class="inline-flex items-center justify-center gap-2 min-h-[40px] min-w-[40px] px-2.5 sm:px-3 rounded-full border border-neutral-200 bg-ifmsa-surface/70 text-neutral-600 hover:border-ifmsa-red/40 hover:text-ifmsa-ink hover:bg-white transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold">Search</span>
+            <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-neutral-200 text-[10px] font-bold text-neutral-500 leading-none">
+              ⌘K
+            </kbd>
+          </button>
+        )}
+
+        <button
+          id="ifmsa-nav-toggle"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md border border-neutral-200 text-ifmsa-ink hover:border-ifmsa-red hover:text-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red transition-colors"
+          aria-controls="ifmsa-mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
+  <div class="ifmsa-scroll-progress" id="ifmsa-scroll-progress" aria-hidden="true"></div>
 
   <nav
     id="ifmsa-mobile-menu"

@@ -27,14 +27,24 @@ import { withBase } from '../../../utils/routes';
   <section class="w-full bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div class="grid gap-6 md:grid-cols-2">
-        {STANDING_COMMITTEES.map((sc) => (
+        {STANDING_COMMITTEES.map((sc, idx) => (
           <a
             href={withBase(`/standing-committees/${sc.slug}/`, '/v2')}
-            class="group bg-white rounded-2xl border border-neutral-200/85 overflow-hidden shadow-xs hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 flex flex-col focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+            data-reveal
+            data-spotlight
+            style={`--reveal-delay: ${idx * 70}ms`}
+            class="ifmsa-card-link ifmsa-spotlight-light group bg-white rounded-2xl border border-neutral-200/85 overflow-hidden shadow-xs flex flex-col focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
           >
-            <div class:list={['h-2 w-full', sc.accentBarClass]} aria-hidden="true"></div>
+            <div
+              class:list={['h-2 w-full', sc.accentBarClass]}
+              style={`view-transition-name: sc-bar-${sc.slug}`}
+              aria-hidden="true"
+            ></div>
             <div class="p-7 sm:p-8 flex-1 flex flex-col sm:flex-row gap-6 items-start">
-              <div class="w-24 h-24 rounded-xl bg-ifmsa-surface p-3 flex items-center justify-center shrink-0">
+              <div
+                class="w-24 h-24 rounded-xl bg-ifmsa-surface p-3 flex items-center justify-center shrink-0"
+                style={`view-transition-name: sc-logo-${sc.slug}`}
+              >
                 <img
                   src={sc.logoUrl}
                   alt={`${sc.code} Logo`}
@@ -60,7 +70,7 @@ import { withBase } from '../../../utils/routes';
                 </p>
                 <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-ifmsa-ink group-hover:text-ifmsa-red transition-colors">
                   Explore {sc.code}
-                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <svg class="ifmsa-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
@@ -73,7 +83,9 @@ import { withBase } from '../../../utils/routes';
       <!-- Cross-link Banner: SCOPE & SCORE -->
       <a
         href={withBase('/exchange/', '/v2')}
-        class="mt-8 group rounded-2xl bg-gradient-to-br from-[#0B2D52] via-[#164A82] to-[#0181C1] text-white p-7 sm:p-10 flex flex-col md:flex-row items-center gap-8 shadow-md hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+        data-reveal
+        data-spotlight
+        class="mt-8 group rounded-2xl bg-gradient-to-br from-[#0B2D52] via-[#164A82] to-[#0181C1] text-white p-7 sm:p-10 flex flex-col md:flex-row items-center gap-8 shadow-md hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ifmsa-red overflow-hidden"
       >
         <div class="w-44 h-24 rounded-xl bg-white p-4 flex items-center justify-center shrink-0">
           <img

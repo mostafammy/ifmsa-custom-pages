@@ -28,7 +28,7 @@ const siblings = items.filter((item) => !item.href.endsWith(`/${currentSlug}/`))
       {siblings.map((item) => (
         <a
           href={withBase(item.href, basePath)}
-          class="group bg-white rounded-xl border border-neutral-200/85 p-5 shadow-xs hover:-translate-y-0.5 hover:border-ifmsa-red/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+          class="ifmsa-card-link group bg-white rounded-xl border border-neutral-200/85 p-5 shadow-xs hover:border-ifmsa-red/40 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
         >
           <div>
             <span
@@ -45,7 +45,7 @@ const siblings = items.filter((item) => !item.href.endsWith(`/${currentSlug}/`))
           </div>
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 group-hover:text-ifmsa-red transition-colors">
             Explore
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg class="ifmsa-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </span>

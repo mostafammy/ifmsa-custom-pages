@@ -5,6 +5,7 @@ export interface FocusItem {
   details?: string[];
   bullets?: string[];
   objectives?: string[];
+  reachPercent?: number;
 }
 
 export interface CommitteeData {

@@ -19,7 +19,7 @@ const supportDivisionsImage =
 const stats = [
   { value: '1969', label: 'Founded' },
   { value: '80,000+', label: 'Medical Students' },
-  { value: '31', label: 'Local Committees' },
+  { value: '37', label: 'Local Committees' },
   { value: '15,000+', label: 'Annual Exchanges' },
 ];
 
@@ -77,6 +77,32 @@ const partners = [
     src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/download-2.png',
   },
 ];
+
+const manifestoWords: { text: string; accent?: boolean }[] = [
+  { text: 'Since' },
+  { text: '1969,', accent: true },
+  { text: 'IFMSA-Egypt', accent: true },
+  { text: 'has' },
+  { text: 'connected' },
+  { text: 'more' },
+  { text: 'than' },
+  { text: '80,000+', accent: true },
+  { text: 'future' },
+  { text: 'physicians' },
+  { text: 'across' },
+  { text: '37', accent: true },
+  { text: 'Local' },
+  { text: 'Committees' },
+  { text: 'to' },
+  { text: 'lead' },
+  { text: 'public' },
+  { text: 'health,' },
+  { text: 'global' },
+  { text: 'exchanges,' },
+  { text: 'and' },
+  { text: 'student-driven' },
+  { text: 'change.' },
+];
 ---
 
 <!-- Section 1: Editorial Crimson Hero -->
@@ -88,7 +114,7 @@ const partners = [
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-white/10 blur-3xl"
+    class="ifmsa-ambient-orb pointer-events-none absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-white/10 blur-3xl"
     aria-hidden="true"
   ></div>
 
@@ -102,26 +128,31 @@ const partners = [
         </div>
 
         <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.06] text-white">
-          A New Era for Egypt&rsquo;s Medical Students.
+          <span class="ifmsa-line-mask">
+            <span class="ifmsa-line-rise">A New Era for Egypt&rsquo;s</span>
+          </span>
+          <span class="ifmsa-line-mask">
+            <span class="ifmsa-line-rise ifmsa-line-rise-delay-1">Medical Students.</span>
+          </span>
         </h1>
 
         <p class="mt-5 text-base sm:text-lg text-red-50/90 leading-relaxed max-w-xl font-normal">
-          The International Federation of Medical Students&rsquo; Associations &ndash; Egypt unites 80,000+ future physicians across 31 Local Committees nationwide.
+          The International Federation of Medical Students&rsquo; Associations &ndash; Egypt unites 80,000+ future physicians across 37 Local Committees nationwide.
         </p>
 
         <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3.5 ifmsa-hero-enter-delay-1">
           <a
             href={withBase('/about-us/', basePath)}
-            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-ifmsa-red-dark text-sm font-bold tracking-wide hover:bg-neutral-100 active:scale-[0.98] transition-all shadow-lg shadow-black/15 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
+            class="ifmsa-btn ifmsa-btn-shine group inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-ifmsa-red-dark text-sm font-bold tracking-wide hover:bg-neutral-100 shadow-lg shadow-black/15 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
           >
             <span>Explore Our Story</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg class="ifmsa-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
           <a
             href={withBase('/exchange/', basePath)}
-            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-ifmsa-black text-white text-sm font-bold tracking-wide hover:bg-neutral-900 active:scale-[0.98] transition-all shadow-lg shadow-black/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
+            class="ifmsa-btn ifmsa-btn-shine inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-ifmsa-black text-white text-sm font-bold tracking-wide hover:bg-neutral-900 shadow-lg shadow-black/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
           >
             <span>Discover Exchange</span>
           </a>
@@ -129,7 +160,7 @@ const partners = [
       </div>
 
       <!-- Right: Official IFMSA-Egypt Visual -->
-      <div class="lg:col-span-5 ifmsa-hero-enter-delay-2">
+      <div class="lg:col-span-5">
         <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/35 ring-1 ring-white/20 bg-ifmsa-red-deep">
           <img
             src={heroVisual}
@@ -139,7 +170,7 @@ const partners = [
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="w-full h-auto object-cover aspect-[1603/763] hover:scale-[1.02] transition-transform duration-500"
+            class="ifmsa-media-settle w-full h-auto object-cover aspect-[1603/763]"
           />
         </div>
       </div>
@@ -149,7 +180,10 @@ const partners = [
     <div class="mt-12 sm:mt-16 pt-8 border-t border-white/20 grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8 ifmsa-hero-enter-delay-2">
       {stats.map((stat) => (
         <div class="flex flex-col">
-          <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+          <span
+            class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums"
+            data-count-up={stat.value !== '1969' ? stat.value : undefined}
+          >
             {stat.value}
           </span>
           <span class="mt-1 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-red-100/85">
@@ -172,26 +206,27 @@ const partners = [
         height="372"
         loading="lazy"
         decoding="async"
-        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        data-film-develop
+        class="ifmsa-film w-full h-full object-cover object-center"
       />
     </div>
 
     <div class="bg-ifmsa-surface flex items-center px-6 py-14 sm:px-12 sm:py-16 lg:px-20 lg:py-20">
-      <div class="max-w-xl">
+      <div class="max-w-xl" data-reveal>
         <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
         <h2 class="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-red">
           Who we are
         </h2>
         <p class="mt-5 text-[16px] sm:text-[17px] text-ifmsa-ink/85 leading-[1.7]">
-          The International Federation of Medical Students Associations &ndash; Egypt (IFMSA-Egypt), founded in 1969, is a non-political and non-profit student-run organization. It represents, connects and engages every day with an inspiring and engaging network of 80,000 medical students from 31 Local Committees all over Egypt.
+          The International Federation of Medical Students Associations &ndash; Egypt (IFMSA-Egypt), founded in 1969, is a non-political and non-profit student-run organization. It represents, connects and engages every day with an inspiring and engaging network of 80,000+ medical students from 37 Local Committees all over Egypt.
         </p>
         <div class="mt-8">
           <a
             href={withBase('/about-us/', basePath)}
-            class="inline-flex items-center gap-2 min-h-[46px] rounded-full bg-ifmsa-black text-white px-7 py-3 text-sm font-semibold hover:bg-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-ifmsa-red focus:ring-offset-2 focus:ring-offset-ifmsa-surface"
+            class="ifmsa-btn group inline-flex items-center gap-2 min-h-[46px] rounded-full bg-ifmsa-black text-white px-7 py-3 text-sm font-semibold hover:bg-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red focus:ring-offset-2 focus:ring-offset-ifmsa-surface"
           >
             <span>Read More</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="ifmsa-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
@@ -201,11 +236,39 @@ const partners = [
   </div>
 </section>
 
+<!-- Signature Moment: Scroll-Scrubbed Manifesto Word Highlight -->
+<section id="ifmsa-manifesto" class="w-full bg-white border-y border-neutral-200/70">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-32">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-ifmsa-red mb-6 flex items-center gap-3">
+      <span class="inline-block w-8 h-[2px] bg-ifmsa-red shrink-0" aria-hidden="true"></span>
+      <span>Our National Impact</span>
+    </p>
+    <h2
+      data-manifesto-text
+      class="text-2xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.22]"
+    >
+      {manifestoWords.map((w, i) => (
+        <>
+          <span
+            data-m-word
+            class:list={['ifmsa-word', w.accent && 'ifmsa-word--accent']}
+          >{w.text}</span>{i < manifestoWords.length - 1 ? ' ' : ''}
+        </>
+      ))}
+    </h2>
+  </div>
+</section>
+
 <!-- Section 3: Three Edge-to-Edge Dark-Photo Feature Cards -->
 <section class="w-full">
   <div class="grid md:grid-cols-3">
     <!-- Card 1: Our Standing Committees -->
-    <article class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black">
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 0ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black"
+    >
       <img
         src={scCardImage.src}
         alt="IFMSA-Egypt Standing Committees"
@@ -253,7 +316,12 @@ const partners = [
     </article>
 
     <!-- Card 2: Exchange -->
-    <article class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black border-y md:border-y-0 md:border-x border-white/10">
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 90ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black border-y md:border-y-0 md:border-x border-white/10"
+    >
       <img
         src={exchangeCardImage.src}
         alt="IFMSA-Egypt Exchange Program"
@@ -301,7 +369,12 @@ const partners = [
     </article>
 
     <!-- Card 3: Our Support Divisions -->
-    <article class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black">
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 180ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black"
+    >
       <img
         src={supportDivisionsImage}
         alt="IFMSA-Egypt Support Divisions"
@@ -357,8 +430,12 @@ const partners = [
 
   <div class="max-w-6xl mx-auto px-6 lg:px-8 py-16 sm:py-20">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8">
-      {partners.map((partner) => (
-        <div class="flex items-center justify-center h-28 sm:h-32 rounded-xl bg-white border border-neutral-200/80 p-5 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+      {partners.map((partner, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${Math.min(idx * 45, 315)}ms`}
+          class="ifmsa-partner-card flex items-center justify-center h-28 sm:h-32 rounded-xl bg-white border border-neutral-200/80 p-5"
+        >
           <img
             src={partner.src}
             alt={partner.name}
@@ -371,3 +448,65 @@ const partners = [
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    // Moment 1: Film-develop archival photo reveal (runs once)
+    var filmImgs = document.querySelectorAll('[data-film-develop]');
+    if (filmImgs.length && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('ifmsa-js-film');
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-developed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      filmImgs.forEach(function (img) {
+        io.observe(img);
+      });
+    }
+
+    // Moment 2: Scroll-scrubbed Manifesto word highlight (forward & backward)
+    var section = document.getElementById('ifmsa-manifesto');
+    var words = section ? Array.prototype.slice.call(section.querySelectorAll('[data-m-word]')) : [];
+    if (!section || !words.length) return;
+
+    document.documentElement.classList.add('ifmsa-js-manifesto');
+    var ticking = false;
+
+    function updateManifesto() {
+      ticking = false;
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var start = vh * 0.88;
+      var end = vh * 0.22;
+      var progress = (start - rect.top) / (start - end);
+      if (progress < 0) progress = 0;
+      if (progress > 1) progress = 1;
+      var litCount = Math.round(progress * words.length);
+      for (var i = 0; i < words.length; i++) {
+        words[i].classList.toggle('is-lit', i < litCount);
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateManifesto);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateManifesto();
+  })();
+</script>
