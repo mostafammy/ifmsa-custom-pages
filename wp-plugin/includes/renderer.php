@@ -50,14 +50,32 @@ $ifmsa_cp_strip_themify_css = function ( $markup ) {
 $ifmsa_cp_head   = $ifmsa_cp_strip_themify_css( $ifmsa_cp_head );
 $ifmsa_cp_footer = $ifmsa_cp_strip_themify_css( $ifmsa_cp_footer );
 
-// Strip Astro's dev-only title tag so Yoast SEO remains the single source of truth.
-$ifmsa_cp_stripped = preg_replace(
-	'/<!--\s*WP_TITLE_START\s*-->.*?<!--\s*WP_TITLE_END\s*-->/is',
-	'',
-	$ifmsa_cp_html
-);
-if ( null !== $ifmsa_cp_stripped ) {
-	$ifmsa_cp_html = $ifmsa_cp_stripped;
+$ifmsa_cp_is_virtual = IFMSA_CP_Route_Bridge::is_virtual_route();
+
+if ( $ifmsa_cp_is_virtual ) {
+	// Virtual /v2/ preview routes have no WP page record, so Yoast emits a fallback 404 title.
+	// Strip Yoast's <title> and robots tags, keep Astro's per-page <title>, and mark noindex.
+	$ifmsa_cp_head_clean = preg_replace( '/<title\b[^>]*>.*?<\/title>/is', '', $ifmsa_cp_head );
+	if ( null !== $ifmsa_cp_head_clean ) {
+		$ifmsa_cp_head = $ifmsa_cp_head_clean;
+	}
+	$ifmsa_cp_head_clean = preg_replace( '/<meta\b[^>]*\bname=["\']robots["\'][^>]*>/i', '', $ifmsa_cp_head );
+	if ( null !== $ifmsa_cp_head_clean ) {
+		$ifmsa_cp_head = $ifmsa_cp_head_clean;
+	}
+	$ifmsa_cp_head = '<meta name="robots" content="noindex, nofollow" />' . "\n" . $ifmsa_cp_head;
+
+	$ifmsa_cp_html = str_replace( array( '<!-- WP_TITLE_START -->', '<!-- WP_TITLE_END -->' ), '', $ifmsa_cp_html );
+} else {
+	// Strip Astro's dev-only title tag so Yoast SEO remains the single source of truth.
+	$ifmsa_cp_stripped = preg_replace(
+		'/<!--\s*WP_TITLE_START\s*-->.*?<!--\s*WP_TITLE_END\s*-->/is',
+		'',
+		$ifmsa_cp_html
+	);
+	if ( null !== $ifmsa_cp_stripped ) {
+		$ifmsa_cp_html = $ifmsa_cp_stripped;
+	}
 }
 
 // Merge WordPress body classes (including admin-bar when logged in) into the <body> tag.
