@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import {
+  EXCHANGE_GALLERY,
+  EXCHANGE_HISTORY,
+  EXCHANGE_INTRO,
+  EXCHANGE_LOGO,
+  EXCHANGE_PARTNER,
+  EXCHANGE_STATS,
+  EXCHANGE_TESTIMONIALS,
+  INCOMING_DETAILS,
+  OUTGOING_CRITERIA,
+  OUTGOING_FACTS,
+  SCOPE_MISSION,
+  SCORE_MISSION,
+} from '../../data/exchange';
+---
+
+<BaseLayout
+  title="Exchange (SCOPE & SCORE) — IFMSA-Egypt"
+  description="Explore IFMSA-Egypt's international clinical (SCOPE) and research (SCORE) exchange programs, incoming clerkships in Egypt, outgoing selection process, and student stories."
+  currentPath="/exchange/"
+  basePath="/v2"
+>
+  <PageHero
+    theme="exchange"
+    eyebrow="SCOPE & SCORE"
+    title="IFMSA-Egypt Exchange Program"
+    lead="Connecting Egyptian and international medical students across 100 countries through hands-on clinical clerkships and biomedical research exchanges."
+    foundedBadge="1951"
+    basePath="/v2"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Exchange' },
+    ]}
+    logoUrl={EXCHANGE_LOGO}
+    logoAlt="SCOPE and SCORE Exchange Logo"
+    stats={EXCHANGE_STATS}
+  >
+    <div slot="actions" class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="#incoming"
+        class="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-white text-[#0B2D52] text-sm font-bold hover:bg-sky-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        <span>Incoming to Egypt</span>
+      </a>
+      <a
+        href="#outgoing"
+        class="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 text-sm font-bold hover:bg-neutral-900 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        <span>Outgoing from Egypt</span>
+      </a>
+    </div>
+  </PageHero>
+
+  <!-- Introduction & History -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            Program Overview
+          </h2>
+          <p class="mt-4 text-[15.5px] sm:text-[16px] text-ifmsa-ink/85 leading-[1.75]">
+            {EXCHANGE_INTRO}
+          </p>
+        </div>
+        <div class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-7 sm:p-9">
+          <div class="w-12 h-1 bg-sc-score" aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            History
+          </h2>
+          <p class="mt-4 text-[15.5px] sm:text-[16px] text-ifmsa-ink/85 leading-[1.75]">
+            {EXCHANGE_HISTORY}
+          </p>
+        </div>
+      </div>
+
+      <!-- SCOPE vs SCORE Mission Cards -->
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <article class="rounded-2xl overflow-hidden border border-sky-200/70 bg-gradient-to-br from-[#F0F8FF] to-white shadow-xs">
+          <div class="h-1.5 bg-sc-scope" aria-hidden="true"></div>
+          <div class="p-7 sm:p-8">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-scope text-white text-xs font-bold tracking-wide">
+              SCOPE · Clinical
+            </span>
+            <h3 class="mt-4 text-xl sm:text-2xl font-extrabold text-ifmsa-ink">
+              SCOPE&rsquo;s Mission
+            </h3>
+            <p class="mt-3 text-[15px] text-ifmsa-ink/85 leading-[1.72]">
+              {SCOPE_MISSION}
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl overflow-hidden border border-indigo-200/70 bg-gradient-to-br from-[#F2F4FC] to-white shadow-xs">
+          <div class="h-1.5 bg-sc-score" aria-hidden="true"></div>
+          <div class="p-7 sm:p-8">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-score text-white text-xs font-bold tracking-wide">
+              SCORE · Research
+            </span>
+            <h3 class="mt-4 text-xl sm:text-2xl font-extrabold text-ifmsa-ink">
+              SCORE&rsquo;s Mission
+            </h3>
+            <p class="mt-3 text-[15px] text-ifmsa-ink/85 leading-[1.72]">
+              {SCORE_MISSION}
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Incoming Division -->
+  <section id="incoming" class="w-full bg-ifmsa-surface border-y border-neutral-200/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl">
+        <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-sc-scope">
+          Incoming Division
+        </p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-ink">
+          Welcome to Egypt
+        </h2>
+        <p class="mt-4 text-[15.5px] sm:text-base text-ifmsa-ink/85 leading-[1.72]">
+          {INCOMING_DETAILS.lead}
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="bg-white rounded-2xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
+          <h3 class="text-lg font-extrabold text-ifmsa-ink">Clerkship Conditions</h3>
+          <ul class="mt-4 space-y-2.5 text-[14.5px] text-neutral-700 leading-relaxed">
+            {INCOMING_DETAILS.conditions.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sc-scope shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs">
+          <h3 class="text-lg font-extrabold text-ifmsa-ink">Application Documents</h3>
+          <ul class="mt-4 space-y-2.5 text-[14.5px] text-neutral-700 leading-relaxed">
+            {INCOMING_DETAILS.documents.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sc-score shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-neutral-200/80 p-6 sm:p-7 shadow-xs md:col-span-2 lg:col-span-1">
+          <h3 class="text-lg font-extrabold text-ifmsa-ink">Boarding &amp; Social Program</h3>
+          <ul class="mt-4 space-y-2.5 text-[14.5px] text-neutral-700 leading-relaxed">
+            {INCOMING_DETAILS.hospitality.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-ifmsa-red shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <!-- Departments -->
+      <div class="mt-8 bg-white rounded-2xl border border-neutral-200/80 p-6 sm:p-8 shadow-xs">
+        <h3 class="text-lg font-extrabold text-ifmsa-ink">Available Hospital Departments</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {INCOMING_DETAILS.departments.map((dept) => (
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-50 text-[#0B2D52] border border-sky-200/70 text-xs sm:text-[13px] font-semibold">
+              {dept}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Photo Highlights -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {EXCHANGE_GALLERY.map((photo) => (
+          <div class="group aspect-[4/4.5] rounded-2xl overflow-hidden bg-neutral-200 shadow-xs">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl">
+        <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-ifmsa-red">
+          Voices From Around the World
+        </p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-ink">
+          Exchange Testimonials
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {EXCHANGE_TESTIMONIALS.map((t) => (
+          <article class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <blockquote class="text-[14.5px] sm:text-[15px] text-ifmsa-ink/85 leading-[1.72]">
+              &ldquo;{t.quote}&rdquo;
+            </blockquote>
+            <div class="flex items-center gap-3.5 pt-4 border-t border-neutral-200/80">
+              {t.avatar ? (
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-12 h-12 rounded-full object-cover object-top shrink-0 ring-2 ring-white shadow-xs"
+                />
+              ) : (
+                <div class="w-12 h-12 rounded-full bg-sc-scope text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                  {t.name.slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-ifmsa-ink truncate">{t.name}</p>
+                <p class="text-xs font-medium text-neutral-600 truncate">
+                  {t.country}{t.program ? ` · ${t.program}` : ''}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Outgoing Division -->
+  <section id="outgoing" class="w-full bg-ifmsa-black text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl">
+        <div class="w-12 h-1 bg-sc-scope" aria-hidden="true"></div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-400">
+          Outgoing Division
+        </p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Selection &amp; Application Process
+        </h2>
+        <p class="mt-3 text-[15.5px] text-neutral-300 leading-relaxed">
+          Open to any medical student in Egypt, whether currently an IFMSA-Egypt member or not. Final placement rankings are published in descending score order.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {OUTGOING_CRITERIA.map((crit) => (
+          <article class="rounded-2xl bg-white/5 border border-white/12 p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-lg font-extrabold text-white">{crit.label}</h3>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-sc-scope text-white text-xs font-bold tabular-nums">
+                {crit.weight}
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-[14px] text-neutral-200 leading-relaxed">
+              {crit.items.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-white/12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {OUTGOING_FACTS.map((fact) => (
+          <p class="text-sm text-neutral-300 leading-relaxed flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ifmsa-red shrink-0" aria-hidden="true"></span>
+            <span>{fact}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Exchange Partner -->
+  <section class="w-full bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="rounded-2xl bg-ifmsa-surface border border-neutral-200/80 p-7 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+        <div class="w-44 h-28 rounded-xl bg-white p-4 border border-neutral-200/70 flex items-center justify-center shrink-0">
+          <img
+            src={EXCHANGE_PARTNER.logo}
+            alt={EXCHANGE_PARTNER.name}
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full w-auto h-auto object-contain"
+          />
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-ifmsa-red">
+            Workshop Partner
+          </p>
+          <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-ifmsa-ink">
+            {EXCHANGE_PARTNER.name}
+          </h2>
+          <p class="mt-2.5 text-[15px] text-neutral-700 leading-relaxed">
+            {EXCHANGE_PARTNER.description}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

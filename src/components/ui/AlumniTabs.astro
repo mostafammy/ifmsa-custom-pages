@@ -1,0 +1,137 @@
+---
+import type { AlumniTerm } from '../../data/alumni';
+import TeamGrid from './TeamGrid.astro';
+
+interface Props {
+  terms: AlumniTerm[];
+}
+
+const { terms } = Astro.props;
+---
+
+<div id="alumni-tabs-root">
+  <!-- Term Tab Bar -->
+  <div class="sticky top-[72px] z-30 bg-white/95 backdrop-blur border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        role="tablist"
+        aria-label="Past Teams of Officials by term"
+        class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar"
+      >
+        {terms.map((term, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${term.id}`}
+            aria-controls={`panel-${term.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-alumni-tab={term.id}
+            class:list={[
+              'shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-bold transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ifmsa-red',
+              index === 0
+                ? 'bg-ifmsa-black text-white shadow-sm'
+                : 'bg-ifmsa-surface text-ifmsa-ink hover:bg-neutral-200/80',
+            ]}
+          >
+            <span>{term.label}</span>
+            <span
+              class:list={[
+                'text-[11px] font-semibold px-2 py-0.5 rounded-full tabular-nums',
+                index === 0 ? 'bg-white/20 text-white' : 'bg-white text-neutral-600',
+              ]}
+            >
+              {term.totalMembers}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Panels -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    {terms.map((term, index) => (
+      <section
+        role="tabpanel"
+        id={`panel-${term.id}`}
+        aria-labelledby={`tab-${term.id}`}
+        hidden={index !== 0}
+        data-alumni-panel={term.id}
+        class="focus:outline-none"
+      >
+        <div class="mb-10 pb-6 border-b border-neutral-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-ifmsa-red">
+              Term Archive
+            </p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+              {term.heading}
+            </h2>
+          </div>
+          <p class="text-sm font-semibold text-neutral-600 tabular-nums">
+            {term.totalMembers} Officials
+          </p>
+        </div>
+
+        <TeamGrid groups={term.groups} />
+      </section>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('alumni-tabs-root');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-alumni-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-alumni-panel]'));
+    if (!tabs.length) return;
+
+    function activate(targetId, moveFocus) {
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute('data-alumni-tab') === targetId;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        tab.classList.toggle('bg-ifmsa-black', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('bg-ifmsa-surface', !active);
+        tab.classList.toggle('text-ifmsa-ink', !active);
+        tab.classList.toggle('hover:bg-neutral-200/80', !active);
+
+        var count = tab.querySelector('span:last-child');
+        if (count) {
+          count.classList.toggle('bg-white/20', active);
+          count.classList.toggle('text-white', active);
+          count.classList.toggle('bg-white', !active);
+          count.classList.toggle('text-neutral-600', !active);
+        }
+
+        if (active && moveFocus) tab.focus();
+      });
+
+      panels.forEach(function (panel) {
+        var active = panel.getAttribute('data-alumni-panel') === targetId;
+        panel.hidden = !active;
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activate(tab.getAttribute('data-alumni-tab'), false);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var nextIndex = null;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activate(tabs[nextIndex].getAttribute('data-alumni-tab'), true);
+        }
+      });
+    });
+  })();
+</script>

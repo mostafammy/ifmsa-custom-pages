@@ -1,0 +1,192 @@
+---
+import { withBase } from '../../utils/routes';
+
+export type HeroTheme =
+  | 'crimson'
+  | 'scoph'
+  | 'scora'
+  | 'scome'
+  | 'scorp'
+  | 'exchange'
+  | 'charcoal';
+
+interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  theme?: HeroTheme;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  breadcrumbs?: Breadcrumb[];
+  basePath?: string;
+  logoUrl?: string;
+  logoAlt?: string;
+  stats?: StatItem[];
+  foundedBadge?: string;
+}
+
+const {
+  theme = 'crimson',
+  eyebrow,
+  title,
+  lead,
+  breadcrumbs = [],
+  basePath = '',
+  logoUrl,
+  logoAlt = title,
+  stats = [],
+  foundedBadge,
+} = Astro.props;
+
+const themeStyles: Record<HeroTheme, { bg: string; eyebrow: string; rule: string; divider: string }> = {
+  crimson: {
+    bg: 'bg-gradient-to-br from-ifmsa-red-deep via-ifmsa-red-dark to-ifmsa-red',
+    eyebrow: 'text-red-100',
+    rule: 'bg-white/80',
+    divider: 'border-white/20',
+  },
+  scoph: {
+    bg: 'bg-gradient-to-br from-[#7A2D06] via-[#B84A12] to-[#E26925]',
+    eyebrow: 'text-orange-50',
+    rule: 'bg-white/85',
+    divider: 'border-white/20',
+  },
+  scora: {
+    bg: 'bg-gradient-to-br from-[#5B0B10] via-[#8E161E] to-[#BD202A]',
+    eyebrow: 'text-red-50',
+    rule: 'bg-white/85',
+    divider: 'border-white/20',
+  },
+  scome: {
+    bg: 'bg-gradient-to-br from-[#07000A] via-[#100016] to-[#2B1236]',
+    eyebrow: 'text-neutral-200',
+    rule: 'bg-ifmsa-red',
+    divider: 'border-white/15',
+  },
+  scorp: {
+    bg: 'bg-gradient-to-br from-[#233B14] via-[#3F6626] to-[#5F903F]',
+    eyebrow: 'text-emerald-50',
+    rule: 'bg-white/85',
+    divider: 'border-white/20',
+  },
+  exchange: {
+    bg: 'bg-gradient-to-br from-[#0B2D52] via-[#164A82] to-[#0181C1]',
+    eyebrow: 'text-sky-50',
+    rule: 'bg-white/85',
+    divider: 'border-white/20',
+  },
+  charcoal: {
+    bg: 'bg-gradient-to-br from-[#0A0A0C] via-[#1A191C] to-[#2B2628]',
+    eyebrow: 'text-neutral-200',
+    rule: 'bg-ifmsa-red',
+    divider: 'border-white/15',
+  },
+};
+
+const st = themeStyles[theme];
+---
+
+<section class:list={['relative overflow-hidden text-white', st.bg]}>
+  <!-- Subtle architectural grid -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.06]"
+    style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 64px 64px;"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-32 -top-32 w-[480px] h-[480px] rounded-full bg-white/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+    {breadcrumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-7 ifmsa-hero-enter">
+        <ol class="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] font-medium text-white/80">
+          {breadcrumbs.map((crumb, idx) => (
+            <li class="inline-flex items-center gap-2">
+              {idx > 0 && (
+                <svg class="w-3.5 h-3.5 text-white/50 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              )}
+              {crumb.href ? (
+                <a
+                  href={withBase(crumb.href, basePath)}
+                  class="hover:text-white transition-colors underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded px-0.5"
+                >
+                  {crumb.label}
+                </a>
+              ) : (
+                <span class="text-white font-semibold" aria-current="page">
+                  {crumb.label}
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <div class="grid gap-10 lg:grid-cols-12 items-center">
+      <div class:list={[logoUrl ? 'lg:col-span-8' : 'lg:col-span-10', 'ifmsa-hero-enter']}>
+        <div class:list={['flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em]', st.eyebrow]}>
+          <span class:list={['inline-block w-8 h-[2px] shrink-0', st.rule]} aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+          {foundedBadge && (
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 ring-1 ring-white/25 text-[10px] tracking-[0.14em] text-white">
+              Est. {foundedBadge}
+            </span>
+          )}
+        </div>
+
+        <h1 class="mt-5 text-3xl sm:text-4xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-white">
+          {title}
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+          {lead}
+        </p>
+
+        <slot name="actions" />
+      </div>
+
+      {logoUrl && (
+        <div class="lg:col-span-4 flex lg:justify-end ifmsa-hero-enter-delay-1">
+          <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-2xl bg-white p-6 shadow-2xl shadow-black/30 ring-1 ring-white/25 flex items-center justify-center">
+            <img
+              src={logoUrl}
+              alt={logoAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+
+    {stats.length > 0 && (
+      <div class:list={['mt-10 sm:mt-14 pt-8 border-t grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8 ifmsa-hero-enter-delay-2', st.divider]}>
+        {stats.map((stat) => (
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+              {stat.value}
+            </span>
+            <span class="mt-1 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-white/80">
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
