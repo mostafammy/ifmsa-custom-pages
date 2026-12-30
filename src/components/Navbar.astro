@@ -1,66 +1,26 @@
 ---
-interface NavChild {
-  label: string;
-  href: string;
-  dotColor?: string;
-}
-
-interface NavItem {
-  label: string;
-  href: string;
-  children?: NavChild[];
-}
+import { BRAND_LOGO_URL, NAV_ITEMS, withBase } from '../utils/routes';
 
 interface Props {
   currentPath?: string;
+  basePath?: string;
 }
 
-const { currentPath = '/' } = Astro.props;
-
-const navLinks: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about-us/' },
-  { label: 'Exchange', href: '/exchange/' },
-  {
-    label: 'Standing Committees',
-    href: '/standing-committees/',
-    children: [
-      { label: 'SCOPH — Public Health', href: '/standing-committees/scoph/', dotColor: 'bg-sc-scoph' },
-      { label: 'SCORA — Sexual & Reproductive Health', href: '/standing-committees/scora/', dotColor: 'bg-sc-scora' },
-      { label: 'SCOME — Medical Education', href: '/standing-committees/scome/', dotColor: 'bg-sc-scome' },
-      { label: 'SCORP — Human Rights & Peace', href: '/standing-committees/scorp/', dotColor: 'bg-sc-scorp' },
-    ],
-  },
-  {
-    label: 'Support Divisions',
-    href: '/support-divisions/',
-    children: [
-      { label: 'Capacity Building (CBSD)', href: '/support-divisions/cbsd/' },
-      { label: 'Projects (PSD)', href: '/support-divisions/psd/' },
-      { label: 'Publications & New Tech (PNSD)', href: '/support-divisions/pnsd/' },
-      { label: 'Fundraising (FSD)', href: '/support-divisions/fsd/' },
-      { label: 'Research (RSD)', href: '/support-divisions/rsd/' },
-    ],
-  },
-  { label: 'Alumni', href: '/alumni/' },
-];
-
-const logoUrl =
-  'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2022/11/IFMSA-Egypt-Logo-Horizontal-768x133.png';
+const { currentPath = '/', basePath = '' } = Astro.props;
 
 const normalize = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 const activePath = normalize(currentPath);
 ---
 
-<header class="wp-fixed-header fixed top-0 left-0 right-0 z-50 h-[72px] bg-white/95 backdrop-blur border-b-2 border-ifmsa-red/90">
+<header class="wp-fixed-header ifmsa-header-vt fixed top-0 left-0 right-0 z-50 h-[72px] bg-white/95 backdrop-blur border-b-2 border-ifmsa-red/90">
   <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-full">
       <a
-        href="/"
+        href={withBase('/', basePath)}
         class="flex items-center shrink-0 rounded-md focus:outline-none focus:ring-2 focus:ring-ifmsa-red focus:ring-offset-2"
       >
         <img
-          src={logoUrl}
+          src={BRAND_LOGO_URL}
           alt="IFMSA-Egypt"
           width="254"
           height="44"
@@ -71,19 +31,24 @@ const activePath = normalize(currentPath);
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
-        {navLinks.map((item) => {
-          const isActive = activePath === normalize(item.href);
+        {NAV_ITEMS.map((item) => {
+          const itemNorm = normalize(item.href);
+          const isExactActive = activePath === itemNorm;
+          const isSectionActive =
+            isExactActive ||
+            (item.children?.some((child) => activePath === normalize(child.href)) ?? false);
+
           if (item.children && item.children.length > 0) {
             return (
               <div class="relative group">
                 <a
-                  href={item.href}
-                  aria-current={isActive ? 'page' : undefined}
+                  href={withBase(item.href, basePath)}
+                  aria-current={isExactActive ? 'page' : undefined}
                   aria-haspopup="true"
                   class:list={[
                     'relative inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-semibold tracking-[0.01em] transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-ifmsa-red',
                     'after:content-[""] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:bg-ifmsa-red after:origin-left after:transition-transform after:duration-200',
-                    isActive
+                    isSectionActive
                       ? 'text-ifmsa-red after:scale-x-100'
                       : 'text-ifmsa-ink hover:text-ifmsa-red after:scale-x-0 group-hover:after:scale-x-100',
                   ]}
@@ -101,19 +66,31 @@ const activePath = normalize(currentPath);
                   </svg>
                 </a>
 
-                <div class="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50">
+                <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-100 group-hover:duration-150 absolute left-0 top-full pt-2 w-72 z-50 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto">
                   <div class="rounded-xl bg-white border border-neutral-200 shadow-xl shadow-black/8 py-2 overflow-hidden">
-                    {item.children.map((child) => (
-                      <a
-                        href={child.href}
-                        class="flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] font-medium text-ifmsa-ink hover:bg-ifmsa-surface hover:text-ifmsa-red transition-colors focus:outline-none focus:bg-ifmsa-surface focus:text-ifmsa-red"
-                      >
-                        {child.dotColor && (
-                          <span class:list={['w-2 h-2 rounded-full shrink-0', child.dotColor]} aria-hidden="true" />
-                        )}
-                        <span>{child.label}</span>
-                      </a>
-                    ))}
+                    {item.children.map((child) => {
+                      const isChildActive = activePath === normalize(child.href);
+                      return (
+                        <a
+                          href={withBase(child.href, basePath)}
+                          aria-current={isChildActive ? 'page' : undefined}
+                          class:list={[
+                            'flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] transition-colors focus:outline-none focus:bg-ifmsa-surface focus:text-ifmsa-red',
+                            isChildActive
+                              ? 'bg-ifmsa-red/8 text-ifmsa-red font-bold'
+                              : 'font-medium text-ifmsa-ink hover:bg-ifmsa-surface hover:text-ifmsa-red',
+                          ]}
+                        >
+                          {child.dotColor && (
+                            <span
+                              class:list={['w-2 h-2 rounded-full shrink-0', child.dotColor]}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{child.label}</span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -122,12 +99,12 @@ const activePath = normalize(currentPath);
 
           return (
             <a
-              href={item.href}
-              aria-current={isActive ? 'page' : undefined}
+              href={withBase(item.href, basePath)}
+              aria-current={isExactActive ? 'page' : undefined}
               class:list={[
                 'relative px-3 py-2 text-[14px] font-semibold tracking-[0.01em] transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-ifmsa-red',
                 'after:content-[""] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:bg-ifmsa-red after:origin-left after:transition-transform after:duration-200',
-                isActive
+                isExactActive
                   ? 'text-ifmsa-red after:scale-x-100'
                   : 'text-ifmsa-ink hover:text-ifmsa-red after:scale-x-0 hover:after:scale-x-100',
               ]}
@@ -146,7 +123,14 @@ const activePath = normalize(currentPath);
         aria-expanded="false"
         aria-label="Toggle navigation menu"
       >
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
@@ -159,16 +143,16 @@ const activePath = normalize(currentPath);
     aria-label="Mobile Navigation"
   >
     <div class="px-4 py-4 space-y-1">
-      {navLinks.map((item) => {
-        const isActive = activePath === normalize(item.href);
+      {NAV_ITEMS.map((item) => {
+        const isExactActive = activePath === normalize(item.href);
         return (
           <div>
             <a
-              href={item.href}
-              aria-current={isActive ? 'page' : undefined}
+              href={withBase(item.href, basePath)}
+              aria-current={isExactActive ? 'page' : undefined}
               class:list={[
                 'flex items-center min-h-[44px] px-3 rounded-md text-[15px] font-semibold transition-colors',
-                isActive
+                isExactActive
                   ? 'bg-ifmsa-red/10 text-ifmsa-red'
                   : 'text-ifmsa-ink hover:bg-ifmsa-surface hover:text-ifmsa-red',
               ]}
@@ -177,17 +161,29 @@ const activePath = normalize(currentPath);
             </a>
             {item.children && item.children.length > 0 && (
               <div class="pl-4 mt-1 mb-2 space-y-0.5 border-l-2 border-ifmsa-red/20 ml-3">
-                {item.children.map((child) => (
-                  <a
-                    href={child.href}
-                    class="flex items-center gap-2 min-h-[40px] px-3 rounded-md text-sm font-medium text-neutral-700 hover:bg-ifmsa-surface hover:text-ifmsa-red transition-colors"
-                  >
-                    {child.dotColor && (
-                      <span class:list={['w-2 h-2 rounded-full shrink-0', child.dotColor]} aria-hidden="true" />
-                    )}
-                    <span>{child.label}</span>
-                  </a>
-                ))}
+                {item.children.map((child) => {
+                  const isChildActive = activePath === normalize(child.href);
+                  return (
+                    <a
+                      href={withBase(child.href, basePath)}
+                      aria-current={isChildActive ? 'page' : undefined}
+                      class:list={[
+                        'flex items-center gap-2 min-h-[44px] px-3 rounded-md text-sm transition-colors',
+                        isChildActive
+                          ? 'bg-ifmsa-red/8 text-ifmsa-red font-bold'
+                          : 'font-medium text-neutral-700 hover:bg-ifmsa-surface hover:text-ifmsa-red',
+                      ]}
+                    >
+                      {child.dotColor && (
+                        <span
+                          class:list={['w-2 h-2 rounded-full shrink-0', child.dotColor]}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{child.label}</span>
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -202,10 +198,23 @@ const activePath = normalize(currentPath);
     var toggle = document.getElementById('ifmsa-nav-toggle');
     var menu = document.getElementById('ifmsa-mobile-menu');
     if (!toggle || !menu) return;
+
+    function closeMenu() {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
     toggle.addEventListener('click', function () {
       var isHidden = menu.classList.contains('hidden');
       menu.classList.toggle('hidden', !isHidden);
       toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        closeMenu();
+        toggle.focus();
+      }
     });
   })();
 </script>

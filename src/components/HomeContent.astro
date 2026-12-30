@@ -1,6 +1,13 @@
 ---
 import scCardImage from '../assets/standing-committees.webp';
 import exchangeCardImage from '../assets/exchange.webp';
+import { withBase } from '../utils/routes';
+
+interface Props {
+  basePath?: string;
+}
+
+const { basePath = '' } = Astro.props;
 
 const heroVisual =
   'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/cover-final-1024x505-1603x763.png.webp';
@@ -104,7 +111,7 @@ const partners = [
 
         <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3.5 ifmsa-hero-enter-delay-1">
           <a
-            href="/about-us/"
+            href={withBase('/about-us/', basePath)}
             class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-ifmsa-red-dark text-sm font-bold tracking-wide hover:bg-neutral-100 active:scale-[0.98] transition-all shadow-lg shadow-black/15 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
           >
             <span>Explore Our Story</span>
@@ -113,7 +120,7 @@ const partners = [
             </svg>
           </a>
           <a
-            href="/exchange/"
+            href={withBase('/exchange/', basePath)}
             class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-ifmsa-black text-white text-sm font-bold tracking-wide hover:bg-neutral-900 active:scale-[0.98] transition-all shadow-lg shadow-black/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ifmsa-red-dark"
           >
             <span>Discover Exchange</span>
@@ -180,7 +187,7 @@ const partners = [
         </p>
         <div class="mt-8">
           <a
-            href="/about-us/"
+            href={withBase('/about-us/', basePath)}
             class="inline-flex items-center gap-2 min-h-[46px] rounded-full bg-ifmsa-black text-white px-7 py-3 text-sm font-semibold hover:bg-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-ifmsa-red focus:ring-offset-2 focus:ring-offset-ifmsa-surface"
           >
             <span>Read More</span>
@@ -221,7 +228,7 @@ const partners = [
         <div class="mt-5 flex flex-wrap gap-2">
           {standingCommittees.map((sc) => (
             <a
-              href={sc.href}
+              href={withBase(sc.href, basePath)}
               class:list={[
                 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide hover:brightness-110 transition-all',
                 sc.badgeClass,
@@ -233,7 +240,7 @@ const partners = [
         </div>
         <div class="mt-7">
           <a
-            href="/standing-committees/"
+            href={withBase('/standing-committees/', basePath)}
             class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
           >
             <span>Read More</span>
@@ -269,7 +276,7 @@ const partners = [
         <div class="mt-5 flex flex-wrap gap-2">
           {exchangePrograms.map((ex) => (
             <a
-              href={ex.href}
+              href={withBase(ex.href, basePath)}
               class:list={[
                 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide hover:brightness-110 transition-all',
                 ex.badgeClass,
@@ -281,7 +288,7 @@ const partners = [
         </div>
         <div class="mt-7">
           <a
-            href="/exchange/"
+            href={withBase('/exchange/', basePath)}
             class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
           >
             <span>Read More</span>
@@ -317,7 +324,7 @@ const partners = [
         <div class="mt-5 flex flex-wrap gap-2">
           {supportDivisions.map((sd) => (
             <a
-              href={sd.href}
+              href={withBase(sd.href, basePath)}
               class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-white/15 text-white ring-1 ring-white/30 hover:bg-white hover:text-ifmsa-ink transition-all backdrop-blur-xs"
             >
               {sd.code}
@@ -326,7 +333,7 @@ const partners = [
         </div>
         <div class="mt-7">
           <a
-            href="/support-divisions/"
+            href={withBase('/support-divisions/', basePath)}
             class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
           >
             <span>Read More</span>

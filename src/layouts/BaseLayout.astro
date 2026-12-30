@@ -5,10 +5,35 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
+  description?: string;
   currentPath?: string;
+  basePath?: string;
 }
 
-const { title = 'IFMSA-Egypt', currentPath = '/' } = Astro.props;
+const {
+  title = 'IFMSA-Egypt',
+  description,
+  currentPath = '/',
+  basePath = '',
+} = Astro.props;
+
+const speculationRules =
+  basePath === '/v2'
+    ? JSON.stringify({
+        prefetch: [
+          {
+            source: 'document',
+            where: {
+              and: [
+                { href_matches: '/v2/*' },
+                { not: { href_matches: '/wp-admin/*' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+      })
+    : null;
 ---
 
 <!doctype html>
@@ -16,6 +41,7 @@ const { title = 'IFMSA-Egypt', currentPath = '/' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {description && <meta name="description" content={description} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,6 +49,9 @@ const { title = 'IFMSA-Egypt', currentPath = '/' } = Astro.props;
       rel="stylesheet"
     />
     <!-- WP_TITLE_START --><title>{title}</title><!-- WP_TITLE_END -->
+    {speculationRules && (
+      <script type="speculationrules" is:inline set:html={speculationRules} />
+    )}
     <!-- WP_HEAD -->
   </head>
   <body class="antialiased font-sans bg-white text-ifmsa-ink min-h-screen flex flex-col">
@@ -32,11 +61,11 @@ const { title = 'IFMSA-Egypt', currentPath = '/' } = Astro.props;
     >
       Skip to content
     </a>
-    <Navbar currentPath={currentPath} />
+    <Navbar currentPath={currentPath} basePath={basePath} />
     <main id="main-content" class="flex-1 pt-[72px]">
       <slot />
     </main>
-    <Footer />
+    <Footer basePath={basePath} />
     <!-- WP_FOOTER -->
   </body>
 </html>
