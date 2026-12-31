@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import VisionMissionBand from '../../components/ui/VisionMissionBand.astro';
+import TeamGrid from '../../components/ui/TeamGrid.astro';
+import EgyptMap from '../../components/ui/EgyptMap.astro';
+import LegacyTimeline from '../../components/ui/LegacyTimeline.astro';
+import {
+  ABOUT_BRIEF,
+  ABOUT_GOALS,
+  ABOUT_HERO_STATS,
+  ABOUT_LOGO_URL,
+  ABOUT_MISSION,
+  ABOUT_VISION,
+  AFFILIATION_TEXT,
+  IFMSA_AFFILIATION_LOGO,
+  LOCAL_COMMITTEES,
+  TEAM_2025_2026,
+} from '../../data/about';
+import { withBase } from '../../utils/routes';
+---
+
+<BaseLayout
+  title="About Us — IFMSA-Egypt"
+  description="Learn about IFMSA-Egypt's history, vision, mission, affiliations, local committees, and the 2025–2026 Team of Officials."
+  currentPath="/about-us/"
+  basePath="/v2.1"
+>
+  <PageHero
+    theme="crimson"
+    eyebrow="Who We Are"
+    title="About IFMSA-Egypt"
+    lead="A non-governmental, non-profit student organization uniting future physicians across Egypt since 1969."
+    foundedBadge="1969"
+    basePath="/v2.1"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About Us' },
+    ]}
+    logoUrl={ABOUT_LOGO_URL}
+    logoAlt="IFMSA-Egypt Official Emblem"
+    stats={ABOUT_HERO_STATS}
+  />
+
+  <!-- IFMSA-Egypt in Brief + Local Committees -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5">
+          <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-ink">
+            IFMSA-Egypt in Brief
+          </h2>
+          <p class="mt-5 text-[16px] text-ifmsa-ink/85 leading-[1.75]">
+            {ABOUT_BRIEF}
+          </p>
+          <div class="mt-8">
+            <a
+              href={withBase('/alumni/', '/v2.1')}
+              class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red transition-colors focus:outline-none focus:ring-2 focus:ring-ifmsa-red"
+            >
+              <span>Explore Past Teams</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-ifmsa-red">
+                Nationwide Footprint
+              </p>
+              <h3 class="mt-1.5 text-lg sm:text-xl font-extrabold text-ifmsa-ink">
+                Local Committees Across Egypt
+              </h3>
+            </div>
+            <span id="lc-count" class="text-xs font-bold text-neutral-600 tabular-nums">
+              {LOCAL_COMMITTEES.length} Listed
+            </span>
+          </div>
+
+          <div class="relative mt-4">
+            <label for="lc-filter-input" class="sr-only">Filter local committees</label>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
+            <input
+              id="lc-filter-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Find your university or acronym (e.g., TSSA, SSS, AUSSS)..."
+              class="w-full min-h-[42px] pl-10 pr-4 rounded-full border border-neutral-200 bg-white text-sm text-ifmsa-ink placeholder:text-neutral-500 focus:border-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red/20 transition-all"
+            />
+          </div>
+
+          <div id="lc-chips" class="mt-5 flex flex-wrap gap-2">
+            {LOCAL_COMMITTEES.map((lc) => (
+              <span
+                data-lc-name={lc.toLowerCase()}
+                class="inline-flex items-center px-3 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs sm:text-[13px] font-semibold text-ifmsa-ink transition-all"
+              >
+                {lc}
+              </span>
+            ))}
+          </div>
+          <p id="lc-empty" hidden class="mt-4 text-sm font-medium text-neutral-600">
+            No matching Local Committee found.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <VisionMissionBand vision={ABOUT_VISION} mission={ABOUT_MISSION} />
+
+  <!-- Interactive Regional Map of Egypt -->
+  <EgyptMap id="about-egypt-map" compact />
+
+  <!-- Legacy Timeline Since 1969 -->
+  <LegacyTimeline />
+
+  <!-- Strategic Goals -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl">
+        <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+        <h2 class="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ifmsa-ink">
+          How We Serve Medical Students
+        </h2>
+        <p class="mt-3 text-[15.5px] text-neutral-700 leading-relaxed">
+          The federation serves society and medical students across Egypt through its member organizations by:
+        </p>
+      </div>
+
+      <ol class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {ABOUT_GOALS.map((goal, idx) => (
+          <li class="bg-ifmsa-surface rounded-2xl border border-neutral-200/75 p-6 flex flex-col gap-3">
+            <span class="text-xs font-extrabold tracking-[0.18em] text-ifmsa-red tabular-nums">
+              0{idx + 1}
+            </span>
+            <p class="text-[15px] text-ifmsa-ink/85 leading-[1.68]">{goal}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Global Affiliation -->
+  <section class="w-full bg-ifmsa-black text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-4 flex justify-center lg:justify-start">
+          <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl bg-white p-6 flex items-center justify-center shadow-2xl">
+            <img
+              src={IFMSA_AFFILIATION_LOGO}
+              alt="International Federation of Medical Students' Associations (IFMSA)"
+              loading="lazy"
+              decoding="async"
+              class="max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-8">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">
+            Global Affiliation
+          </p>
+          <h2 class="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            Full National Member of IFMSA
+          </h2>
+          <p class="mt-5 text-[16px] text-neutral-200 leading-[1.75] max-w-2xl">
+            {AFFILIATION_TEXT}
+          </p>
+          <div class="mt-7">
+            <a
+              href="https://ifmsa.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-red text-white px-6 py-2.5 text-sm font-bold hover:bg-ifmsa-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+            >
+              <span>Learn more about IFMSA</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2025-2026 Team of Officials -->
+  <section id="team" class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl mb-8">
+        <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-ifmsa-red">
+          Leadership · Term 2025–2026
+        </p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-ink">
+          Team of Officials 2025–2026
+        </h2>
+        <p class="mt-3 text-[15.5px] text-neutral-700 leading-relaxed">
+          Meet the elected Executive Board, National Exchange Officers, Standing Committee Officers, and Support Division Directors leading IFMSA-Egypt.
+        </p>
+      </div>
+
+      <!-- Team Role-Group Filter Pills -->
+      <div id="about-team-filters" class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter team by group">
+        <button
+          type="button"
+          data-team-filter="all"
+          aria-pressed="true"
+          class="min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-bold bg-ifmsa-black text-white transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ifmsa-red"
+        >
+          All ({TEAM_2025_2026.reduce((sum, g) => sum + g.members.length, 0)})
+        </button>
+        {TEAM_2025_2026.map((g) => (
+          <button
+            type="button"
+            data-team-filter={g.title}
+            aria-pressed="false"
+            class="min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-bold bg-ifmsa-surface text-ifmsa-ink hover:bg-neutral-200/80 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ifmsa-red"
+          >
+            {g.title} ({g.members.length})
+          </button>
+        ))}
+      </div>
+
+      <div id="about-team-groups" class="space-y-12">
+        {TEAM_2025_2026.map((group) => (
+          <div data-team-group={group.title}>
+            <TeamGrid groups={[group]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      // Local Committees live filter
+      var lcInput = document.getElementById('lc-filter-input');
+      var lcChips = Array.prototype.slice.call(document.querySelectorAll('[data-lc-name]'));
+      var lcCount = document.getElementById('lc-count');
+      var lcEmpty = document.getElementById('lc-empty');
+      if (lcInput && lcChips.length) {
+        lcInput.addEventListener('input', function () {
+          var q = lcInput.value.trim().toLowerCase();
+          var visible = 0;
+          lcChips.forEach(function (chip) {
+            var match = !q || chip.getAttribute('data-lc-name').indexOf(q) !== -1;
+            chip.style.display = match ? '' : 'none';
+            if (match) visible++;
+            chip.classList.toggle('bg-ifmsa-red', Boolean(q && match));
+            chip.classList.toggle('text-white', Boolean(q && match));
+            chip.classList.toggle('border-ifmsa-red', Boolean(q && match));
+            chip.classList.toggle('bg-white', !(q && match));
+            chip.classList.toggle('text-ifmsa-ink', !(q && match));
+          });
+          if (lcCount) lcCount.textContent = visible + (q ? ' Matched' : ' Listed');
+          if (lcEmpty) lcEmpty.hidden = visible > 0;
+        });
+      }
+
+      // Team of Officials role-group filter pills
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-team-filter]'));
+      var groupWraps = Array.prototype.slice.call(document.querySelectorAll('[data-team-group]'));
+      if (filterBtns.length && groupWraps.length) {
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-team-filter');
+            filterBtns.forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              b.classList.toggle('bg-ifmsa-black', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('bg-ifmsa-surface', !active);
+              b.classList.toggle('text-ifmsa-ink', !active);
+              b.classList.toggle('hover:bg-neutral-200/80', !active);
+            });
+            groupWraps.forEach(function (w) {
+              w.hidden = target !== 'all' && w.getAttribute('data-team-group') !== target;
+            });
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

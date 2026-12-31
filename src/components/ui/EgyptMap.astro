@@ -1,0 +1,424 @@
+---
+import {
+  ALL_LC_PINS,
+  EGYPT_REGIONS,
+  MAP_ZOOM_PRESETS,
+} from '../../data/egypt-regions';
+import {
+  EGYPT_GOVERNORATES,
+  EGYPT_MAP_VIEWBOX,
+  EGYPT_NILE_PATH,
+} from '../../data/egypt-map-geo';
+
+interface Props {
+  id?: string;
+  compact?: boolean;
+}
+
+const { id = 'egypt-footprint', compact = false } = Astro.props;
+const defaultPin = ALL_LC_PINS.find((p) => p.id === 'sss-kasr') ?? ALL_LC_PINS[0];
+---
+
+<section
+  id={id}
+  class:list={[
+    'w-full bg-[#07090F] text-white border-y border-white/10 relative overflow-hidden',
+    compact ? 'py-16 sm:py-20' : 'py-20 sm:py-28',
+  ]}
+>
+  <!-- Ambient Crimson Backdrop Glow -->
+  <div
+    class="pointer-events-none absolute -left-32 top-1/3 w-[480px] h-[480px] rounded-full bg-ifmsa-red/16 blur-[130px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute right-0 bottom-0 w-[420px] h-[420px] rounded-full bg-sky-500/8 blur-[120px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-egypt-map-root>
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-400 flex items-center gap-3">
+          <span class="inline-block w-8 h-[2px] bg-ifmsa-red shrink-0" aria-hidden="true"></span>
+          <span>Live Cartographic Network</span>
+        </p>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+          40 Local Committees Across Egypt
+        </h2>
+        <p class="mt-3 text-[15.5px] sm:text-base text-neutral-300 leading-relaxed">
+          Real 27-governorate map with all <strong class="text-white">40 official Local Committees</strong> plotted at their GPS coordinates. Click any governorate, drag to pan, zoom in, or search by acronym or university.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 ring-1 ring-white/15 text-neutral-100">
+          <span class="w-2.5 h-2.5 rounded-sm bg-[#4A1820] ring-1 ring-red-400/70" aria-hidden="true"></span>
+          <span>Active Governorate</span>
+        </span>
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/8 ring-1 ring-white/15 text-neutral-100">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-white/80" aria-hidden="true"></span>
+          <span>Local Committee Pin</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="grid gap-7 lg:grid-cols-12 items-start">
+      <!-- Left: Accurate 27-Governorate Cartographic Stage -->
+      <div class="lg:col-span-7 rounded-3xl bg-[#0B0F19] ring-1 ring-white/15 p-4 sm:p-6 shadow-2xl shadow-black/50 relative overflow-hidden">
+        <!-- Subtle Lat/Long Grid -->
+        <div
+          class="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style="background-image: linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px); background-size: 48px 48px;"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Top Controls: Preset Fly-To Bar -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Map camera presets">
+            {MAP_ZOOM_PRESETS.map((preset, idx) => (
+              <button
+                type="button"
+                data-map-zoom={preset.viewBox}
+                data-map-zoom-id={preset.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[36px] px-3.5 rounded-full text-xs font-bold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                  idx === 0
+                    ? 'bg-ifmsa-red text-white shadow-md shadow-red-900/50'
+                    : 'bg-white/10 text-neutral-200 hover:bg-white/20',
+                ]}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-red-300 tabular-nums">
+            <span data-visible-pin-count>{ALL_LC_PINS.length}</span> Active Pins
+          </span>
+        </div>
+
+        <!-- Map Canvas Viewport -->
+        <div
+          data-map-viewport
+          class="relative rounded-2xl bg-[#060911] ring-1 ring-white/12 overflow-hidden"
+        >
+          <!-- Interactive +/-/Reset Zoom Cluster -->
+          <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+            <button
+              type="button"
+              data-zoom-step="in"
+              aria-label="Zoom in"
+              class="w-9 h-9 rounded-xl bg-[#0D111D]/90 hover:bg-ifmsa-red text-white ring-1 ring-white/20 flex items-center justify-center font-extrabold text-base backdrop-blur-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              data-zoom-step="out"
+              aria-label="Zoom out"
+              class="w-9 h-9 rounded-xl bg-[#0D111D]/90 hover:bg-ifmsa-red text-white ring-1 ring-white/20 flex items-center justify-center font-extrabold text-base backdrop-blur-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              data-zoom-step="reset"
+              aria-label="Reset map view"
+              title="Reset view"
+              class="w-9 h-9 rounded-xl bg-[#0D111D]/90 hover:bg-white hover:text-ifmsa-ink text-neutral-200 ring-1 ring-white/20 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15a8 8 0 0013.4 2.4M18.4 9A8 8 0 005 6.6" />
+              </svg>
+            </button>
+          </div>
+
+          <svg
+            data-egypt-svg
+            viewBox={EGYPT_MAP_VIEWBOX}
+            class="w-full h-auto block select-none cursor-grab active:cursor-grabbing touch-none"
+            role="img"
+            aria-label="Accurate 27-governorate interactive map of Egypt displaying all 40 official IFMSA-Egypt Local Committees"
+          >
+            <defs>
+              <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Water Body Labels -->
+            <text x="152" y="24" fill="rgba(125,211,252,0.34)" font-size="11" font-weight="800" letter-spacing="4" font-family="Montserrat, sans-serif">MEDITERRANEAN SEA</text>
+            <text x="488" y="315" fill="rgba(125,211,252,0.28)" font-size="10" font-weight="800" letter-spacing="3.5" font-family="Montserrat, sans-serif" transform="rotate(62 488 315)">RED SEA</text>
+
+            <!-- Real 27 Egypt Governorates (geoBoundaries ADM1) -->
+            <g data-gov-layer>
+              {EGYPT_GOVERNORATES.map((gov) => (
+                <path
+                  d={gov.d}
+                  data-gov-path={gov.id}
+                  data-gov-name={gov.name}
+                  data-gov-region={gov.regionId}
+                  data-gov-has-lc={gov.hasLC ? 'true' : 'false'}
+                  data-gov-count={String(gov.lcCount)}
+                  fill={gov.hasLC ? '#3D151C' : '#151B27'}
+                  stroke={gov.hasLC ? 'rgba(248,113,113,0.48)' : 'rgba(255,255,255,0.16)'}
+                  stroke-width={gov.hasLC ? '1.15' : '0.8'}
+                  stroke-linejoin="round"
+                  class="transition-[fill,stroke,stroke-width] duration-200 cursor-pointer"
+                />
+              ))}
+            </g>
+
+            <!-- Accurate Luminous Nile River -->
+            <path
+              d={EGYPT_NILE_PATH}
+              fill="none"
+              stroke="rgba(56, 189, 248, 0.58)"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="pointer-events-none"
+            />
+
+            <!-- All 40 Real GPS Local Committee Pins -->
+            <g data-pins-layer>
+              {ALL_LC_PINS.map((pin) => {
+                const isInit = pin.id === defaultPin.id;
+                return (
+                  <g
+                    data-lc-pin={pin.id}
+                    data-lc-region={pin.regionId}
+                    data-lc-gov={pin.governorateId}
+                    data-lc-search={`${pin.acronym} ${pin.name} ${pin.shortName} ${pin.city} ${pin.regionName} ${pin.governorateId}`.toLowerCase()}
+                    data-lc-name={pin.name}
+                    data-lc-city={pin.city}
+                    data-lc-acronym={pin.acronym}
+                    data-lc-region-label={pin.regionShort}
+                    data-lc-x={pin.x}
+                    data-lc-y={pin.y}
+                    tabindex="0"
+                    role="button"
+                    aria-label={`${pin.name} — ${pin.city} (${pin.regionShort})`}
+                    aria-pressed={isInit ? 'true' : 'false'}
+                    class="cursor-pointer focus:outline-none"
+                    style={`transform-origin: ${pin.x}px ${pin.y}px;`}
+                  >
+                    <circle
+                      cx={pin.x}
+                      cy={pin.y}
+                      r={isInit ? 14 : 7.5}
+                      fill="#EF4444"
+                      fill-opacity={isInit ? 0.36 : 0.18}
+                      data-pin-halo
+                    />
+                    <circle
+                      cx={pin.x}
+                      cy={pin.y}
+                      r={isInit ? 8.5 : 5}
+                      fill="none"
+                      stroke={isInit ? '#FFFFFF' : '#FCA5A5'}
+                      stroke-width={isInit ? 1.5 : 0.85}
+                      stroke-opacity={isInit ? 1 : 0.45}
+                      data-pin-ring
+                    />
+                    <circle
+                      cx={pin.x}
+                      cy={pin.y}
+                      r={isInit ? 4.8 : 3.1}
+                      fill={isInit ? '#FFFFFF' : '#EF4444'}
+                      stroke={isInit ? '#B71F24' : '#FFFFFF'}
+                      stroke-width={isInit ? 1.8 : 0.85}
+                      data-pin-core
+                      filter={isInit ? `url(#${id}-glow)` : undefined}
+                    />
+                    <text
+                      data-pin-label
+                      x={pin.x}
+                      y={pin.y - 6.5}
+                      text-anchor="middle"
+                      opacity="0"
+                      fill="#FFFFFF"
+                      font-size="6.5"
+                      font-weight="800"
+                      font-family="Montserrat, sans-serif"
+                      style="paint-order: stroke; stroke: #060911; stroke-width: 2.4px; stroke-linejoin: round;"
+                      class="pointer-events-none select-none transition-opacity duration-200"
+                    >
+                      {pin.acronym}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+
+          <!-- Dynamic Hover Tooltip -->
+          <div
+            data-map-tooltip
+            hidden
+            class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-xl bg-ifmsa-black/95 text-white ring-1 ring-white/25 px-3 py-1.5 shadow-xl whitespace-nowrap"
+          >
+            <p data-tooltip-title class="text-xs font-extrabold leading-tight"></p>
+            <p data-tooltip-sub class="text-[10px] font-medium text-red-300 leading-tight mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Docked Inspector Bar (Zero Overlap With Any Governorate or Pin) -->
+        <div
+          data-map-inspector
+          class="relative z-10 mt-3 rounded-2xl bg-white/[0.05] ring-1 ring-white/12 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          aria-live="polite"
+        >
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-red-400">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0" aria-hidden="true"></span>
+                <span data-inspector-region>{defaultPin.regionShort}</span>
+              </span>
+              <span data-inspector-badge class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-neutral-200">
+                Local Committee
+              </span>
+            </div>
+            <p data-inspector-name class="mt-1 text-sm sm:text-[15px] font-extrabold text-white leading-snug truncate">
+              {defaultPin.name}
+            </p>
+            <p data-inspector-city class="text-xs font-medium text-neutral-300 mt-0.5">
+              {defaultPin.city}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              data-map-clear-filter
+              hidden
+              class="inline-flex items-center gap-1.5 min-h-[34px] px-3.5 rounded-full bg-ifmsa-red hover:bg-ifmsa-red-dark text-white text-xs font-bold shadow-sm transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Show all 40
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 ring-1 ring-white/10 text-[11px] font-semibold text-neutral-300">
+              <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+              </svg>
+              <span>Drag to pan · Double-click to zoom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Search + Region Filters + Clickable All-LC Directory -->
+      <div class="lg:col-span-5 flex flex-col gap-4" data-reveal style="--reveal-delay: 80ms">
+        <div class="relative">
+          <label for={`${id}-search`} class="sr-only">
+            Search all 40 Local Committees or any Governorate
+          </label>
+          <svg
+            class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <input
+            id={`${id}-search`}
+            data-map-search
+            type="search"
+            autocomplete="off"
+            placeholder="Search by acronym or LC (e.g. TSSA, SCMSA, SSS)..."
+            class="w-full min-h-[48px] pl-11 pr-4 rounded-full border border-white/15 bg-white/8 text-sm text-white placeholder:text-neutral-400 focus:bg-white/12 focus:border-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red/35 transition-all"
+          />
+        </div>
+
+        <!-- Region Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter Local Committees by region">
+          <button
+            type="button"
+            data-map-region="all"
+            aria-pressed="true"
+            class="min-h-[38px] px-3.5 rounded-full text-xs font-bold bg-ifmsa-red text-white shadow-sm transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            All ({ALL_LC_PINS.length})
+          </button>
+          {EGYPT_REGIONS.map((region) => (
+            <button
+              type="button"
+              data-map-region={region.id}
+              data-region-zoom={region.zoomViewBox}
+              aria-pressed="false"
+              class="min-h-[38px] px-3.5 rounded-full text-xs font-bold bg-white/8 text-neutral-200 hover:bg-white/16 ring-1 ring-white/10 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {region.shortLabel} ({region.committees.length})
+            </button>
+          ))}
+        </div>
+
+        <!-- Interactive All-LC Chips Directory -->
+        <div class="rounded-3xl bg-white/[0.04] ring-1 ring-white/12 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm font-extrabold text-white">
+              Select a chapter to fly camera
+            </h3>
+            <span data-chip-match-count class="text-xs font-bold text-red-400 tabular-nums">
+              {ALL_LC_PINS.length} Shown
+            </span>
+          </div>
+
+          <div
+            data-lc-chips-list
+            class="flex flex-wrap gap-2 max-h-[360px] overflow-y-auto pr-1"
+          >
+            {ALL_LC_PINS.map((pin) => {
+              const isInit = pin.id === defaultPin.id;
+              return (
+                <button
+                  type="button"
+                  data-lc-chip={pin.id}
+                  data-lc-region={pin.regionId}
+                  data-lc-gov={pin.governorateId}
+                  data-lc-search={`${pin.acronym} ${pin.name} ${pin.shortName} ${pin.city} ${pin.regionName} ${pin.governorateId}`.toLowerCase()}
+                  aria-pressed={isInit ? 'true' : 'false'}
+                  class:list={[
+                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ring-1 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                    isInit
+                      ? 'bg-ifmsa-red text-white ring-ifmsa-red shadow-md shadow-red-900/50'
+                      : 'bg-white/8 text-neutral-100 ring-white/12 hover:bg-white/16 hover:ring-red-400/50',
+                  ]}
+                >
+                  <span
+                    data-chip-dot
+                    class:list={[
+                      'w-1.5 h-1.5 rounded-full shrink-0',
+                      isInit ? 'bg-white' : 'bg-red-500',
+                    ]}
+                    aria-hidden="true"
+                  ></span>
+                  <span>{pin.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p data-map-empty hidden class="text-sm font-medium text-neutral-400 py-5 text-center">
+            No Local Committee matched your search.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initEgyptMaps } from '../../scripts/egypt-map';
+
+  initEgyptMaps();
+</script>

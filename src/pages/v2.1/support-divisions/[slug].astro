@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import VisionMissionBand from '../../../components/ui/VisionMissionBand.astro';
+import FocusSection from '../../../components/ui/FocusSection.astro';
+import EntityCrossNav from '../../../components/ui/EntityCrossNav.astro';
+import {
+  SUPPORT_DIVISIONS,
+  type DivisionData,
+} from '../../../data/support-divisions';
+
+export function getStaticPaths() {
+  return SUPPORT_DIVISIONS.map((division) => ({
+    params: { slug: division.slug },
+    props: { division },
+  }));
+}
+
+interface Props {
+  division: DivisionData;
+}
+
+const { division } = Astro.props;
+
+const crossNavItems = SUPPORT_DIVISIONS.map((d) => ({
+  code: d.code,
+  label: d.fullName,
+  href: `/support-divisions/${d.slug}/`,
+  badgeClass: 'bg-ifmsa-black text-white',
+}));
+---
+
+<BaseLayout
+  title={`${division.code} — ${division.fullName} | IFMSA-Egypt`}
+  description={division.shortDescription}
+  currentPath={`/support-divisions/${division.slug}/`}
+  basePath="/v2.1"
+>
+  <PageHero
+    theme="crimson"
+    eyebrow={division.code}
+    title={division.fullName}
+    lead={division.tagline}
+    foundedBadge={division.founded}
+    basePath="/v2.1"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Support Divisions', href: '/support-divisions/' },
+      { label: division.code },
+    ]}
+    logoUrl={division.logoUrl}
+    logoAlt={`${division.code} Official Logo`}
+    stats={division.stats}
+    transitionLogoName={`sd-logo-${division.slug}`}
+  />
+
+  <!-- Brief & History -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class:list={['grid gap-10 items-start', division.history ? 'lg:grid-cols-2' : 'max-w-3xl']}>
+        <div>
+          <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            {division.code} in Brief
+          </h2>
+          <p class="mt-4 text-[16px] text-ifmsa-ink/85 leading-[1.75]">
+            {division.brief}
+          </p>
+        </div>
+
+        {division.history && (
+          <div class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-7 sm:p-9">
+            <div class="w-12 h-1 bg-ifmsa-black" aria-hidden="true"></div>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+              History &amp; Milestones
+            </h2>
+            <p class="mt-4 text-[15.5px] text-ifmsa-ink/85 leading-[1.75]">
+              {division.history}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <VisionMissionBand
+    vision={division.vision}
+    mission={division.mission}
+    missionBullets={division.missionBullets}
+  />
+
+  {division.sections.map((section, idx) => (
+    <FocusSection
+      eyebrow={section.eyebrow}
+      heading={section.heading}
+      intro={section.intro}
+      items={section.items}
+      collapsible={section.collapsible}
+      surface={idx % 2 === 1 ? 'surface' : 'white'}
+    />
+  ))}
+
+  {division.publications && division.publications.length > 0 && (
+    <section class="w-full bg-ifmsa-black text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl">
+          <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+          <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-red-400">
+            Peer-Reviewed Science
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Published Research Papers
+          </h2>
+        </div>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          {division.publications.map((pub) => (
+            <article class="rounded-2xl bg-white/5 border border-white/12 p-6 sm:p-7 flex flex-col justify-between gap-4">
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+                {pub.title}
+              </h3>
+              <a
+                href={`https://doi.org/${pub.doi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-red-300 hover:text-white transition-colors w-fit"
+              >
+                <span>DOI: {pub.doi}</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2" />
+                </svg>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {division.galleryImages && division.galleryImages.length > 0 && (
+    <section class="w-full bg-white border-t border-neutral-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-xl mb-8">
+          <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            {division.code} Highlights
+          </h2>
+        </div>
+        <div class:list={[
+          'grid gap-4 sm:gap-5',
+          division.galleryImages.length === 1
+            ? 'max-w-3xl'
+            : division.galleryImages.length === 2
+              ? 'md:grid-cols-2'
+              : 'grid-cols-2 lg:grid-cols-4',
+        ]}>
+          {division.galleryImages.map((img) => (
+            <div class="group aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-200 shadow-xs">
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <EntityCrossNav
+    heading="Explore Other Support Divisions"
+    items={crossNavItems}
+    currentSlug={division.slug}
+    basePath="/v2.1"
+  />
+</BaseLayout>

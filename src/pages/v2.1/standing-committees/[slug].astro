@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import VisionMissionBand from '../../../components/ui/VisionMissionBand.astro';
+import FocusSection from '../../../components/ui/FocusSection.astro';
+import EntityCrossNav from '../../../components/ui/EntityCrossNav.astro';
+import {
+  STANDING_COMMITTEES,
+  type CommitteeData,
+} from '../../../data/standing-committees';
+
+export function getStaticPaths() {
+  return STANDING_COMMITTEES.map((committee) => ({
+    params: { slug: committee.slug },
+    props: { committee },
+  }));
+}
+
+interface Props {
+  committee: CommitteeData;
+}
+
+const { committee } = Astro.props;
+
+const crossNavItems = STANDING_COMMITTEES.map((c) => ({
+  code: c.code,
+  label: c.fullName,
+  href: `/standing-committees/${c.slug}/`,
+  badgeClass: c.badgeBgClass,
+}));
+---
+
+<BaseLayout
+  title={`${committee.code} — ${committee.fullName} | IFMSA-Egypt`}
+  description={committee.shortDescription}
+  currentPath={`/standing-committees/${committee.slug}/`}
+  basePath="/v2.1"
+>
+  <PageHero
+    theme={committee.theme}
+    eyebrow={committee.code}
+    title={committee.fullName}
+    lead={committee.tagline}
+    foundedBadge={committee.founded}
+    basePath="/v2.1"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Standing Committees', href: '/standing-committees/' },
+      { label: committee.code },
+    ]}
+    logoUrl={committee.logoUrl}
+    logoAlt={`${committee.code} Official Logo`}
+    transitionLogoName={`sc-logo-${committee.slug}`}
+    transitionBarName={`sc-bar-${committee.slug}`}
+  />
+
+  <!-- Brief & History -->
+  <section class="w-full bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class:list={['grid gap-10 items-start', committee.history ? 'lg:grid-cols-2' : 'max-w-3xl']}>
+        <div>
+          <div class:list={['w-12 h-1', committee.accentBarClass]} aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            {committee.code} in Brief
+          </h2>
+          <p class="mt-4 text-[16px] text-ifmsa-ink/85 leading-[1.75]">
+            {committee.brief}
+          </p>
+        </div>
+
+        {committee.history && (
+          <div class="bg-ifmsa-surface rounded-2xl border border-neutral-200/80 p-7 sm:p-9">
+            <div class="w-12 h-1 bg-ifmsa-black" aria-hidden="true"></div>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+              History
+            </h2>
+            <p class="mt-4 text-[15.5px] text-ifmsa-ink/85 leading-[1.75]">
+              {committee.history}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <VisionMissionBand
+    vision={committee.vision}
+    mission={committee.mission}
+    accentBarClass={committee.accentBarClass}
+    accentTextClass={committee.accentTextClass}
+  />
+
+  <FocusSection
+    eyebrow="Mandate"
+    heading={committee.focusHeading}
+    items={committee.focusItems}
+    accentBarClass={committee.accentBarClass}
+    accentTextClass={committee.accentTextClass}
+    surface="white"
+  />
+
+  {committee.extraSection && (
+    <FocusSection
+      eyebrow={committee.extraSection.eyebrow}
+      heading={committee.extraSection.heading}
+      intro={committee.extraSection.intro}
+      items={committee.extraSection.items}
+      accentBarClass={committee.accentBarClass}
+      accentTextClass={committee.accentTextClass}
+      surface="surface"
+    />
+  )}
+
+  {committee.galleryImages && committee.galleryImages.length > 0 && (
+    <section class="w-full bg-white border-t border-neutral-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-xl mb-8">
+          <div class:list={['w-12 h-1', committee.accentBarClass]} aria-hidden="true"></div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+            {committee.code} in Action
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {committee.galleryImages.map((img) => (
+            <div class="group aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200 shadow-xs">
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <EntityCrossNav
+    heading="Explore Other Standing Committees"
+    items={crossNavItems}
+    currentSlug={committee.slug}
+    basePath="/v2.1"
+  />
+</BaseLayout>

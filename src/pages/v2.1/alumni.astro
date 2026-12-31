@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import AlumniTabs from '../../components/ui/AlumniTabs.astro';
+import { ALUMNI_TERMS } from '../../data/alumni';
+import { TEAM_2025_2026 } from '../../data/about';
+
+const totalAlumni = ALUMNI_TERMS.reduce((sum, term) => sum + term.totalMembers, 0);
+const currentCount = TEAM_2025_2026.reduce((sum, g) => sum + g.members.length, 0);
+---
+
+<BaseLayout
+  title="Alumni — Past Teams of Officials | IFMSA-Egypt"
+  description="Honoring the past Teams of Officials who shaped IFMSA-Egypt from 2020 to 2025."
+  currentPath="/alumni/"
+  basePath="/v2.1"
+>
+  <PageHero
+    theme="charcoal"
+    eyebrow="Legacy & Leadership"
+    title="IFMSA-Egypt Alumni"
+    lead="Celebrating the dedicated medical student leaders who steered IFMSA-Egypt across past terms from 2020 to 2025."
+    basePath="/v2.1"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Alumni' },
+    ]}
+    stats={[
+      { value: `${ALUMNI_TERMS.length}`, label: 'Archived Terms' },
+      { value: `${totalAlumni}`, label: 'Past Officials' },
+      { value: `${totalAlumni + currentCount}`, label: 'Searchable Records' },
+      { value: '1969', label: 'Legacy Since' },
+    ]}
+  />
+
+  <AlumniTabs terms={ALUMNI_TERMS} currentTermGroups={TEAM_2025_2026} />
+</BaseLayout>

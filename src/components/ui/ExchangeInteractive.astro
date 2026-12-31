@@ -1,0 +1,144 @@
+---
+const regions = [
+  {
+    id: 'europe',
+    name: 'Europe',
+    tagline: 'Broad clinical & research clerkship network',
+    description:
+      'Explore accredited teaching hospitals and biomedical laboratories across dozens of European IFMSA member organizations.',
+    badge: 'SCOPE & SCORE',
+  },
+  {
+    id: 'emr',
+    name: 'Eastern Mediterranean (EMR)',
+    tagline: 'Our home region with deep cultural synergy',
+    description:
+      'High-impact regional exchanges connecting future physicians across neighboring health systems and shared public health priorities.',
+    badge: 'Home Region',
+  },
+  {
+    id: 'americas',
+    name: 'Americas',
+    tagline: 'High-volume bilateral exchanges',
+    description:
+      'From Brazil to North America — experience diverse surgical, primary care, and community health settings across the Americas.',
+    badge: 'SCOPE & SCORE',
+  },
+  {
+    id: 'africa',
+    name: 'Africa',
+    tagline: 'Frontline global health & tropical medicine',
+    description:
+      'Build clinical adaptability and cross-cultural solidarity across partner African faculties and university hospitals.',
+    badge: 'SCOPE & SCORE',
+  },
+  {
+    id: 'asia',
+    name: 'Asia-Pacific',
+    tagline: 'Innovation, research, and rapid health transformation',
+    description:
+      'Step into high-volume medical centers and research institutes shaping modern healthcare delivery across Asia.',
+    badge: 'SCOPE & SCORE',
+  },
+];
+---
+
+<section class="w-full bg-white border-t border-neutral-200/70 py-14 sm:py-20" data-exchange-tools>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 5-Region IFMSA Global Network Explorer -->
+    <div class="rounded-3xl bg-ifmsa-surface border border-neutral-200/80 p-6 sm:p-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center" data-reveal>
+      <div class="lg:col-span-5">
+        <div class="w-10 h-1 bg-sc-scope" aria-hidden="true"></div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-sc-scope">
+          Global Network
+        </p>
+        <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-ifmsa-ink">
+          5 IFMSA Regions Worldwide
+        </h2>
+        <p class="mt-2 text-sm sm:text-[15px] text-neutral-700 leading-relaxed">
+          IFMSA-Egypt students can apply for exchanges across 100 countries in five global regions.
+        </p>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-white border border-neutral-200/75 py-3 px-2">
+            <p class="text-lg sm:text-xl font-extrabold text-ifmsa-ink tabular-nums">100</p>
+            <p class="text-[11px] font-semibold text-neutral-500">Countries</p>
+          </div>
+          <div class="rounded-xl bg-white border border-neutral-200/75 py-3 px-2">
+            <p class="text-lg sm:text-xl font-extrabold text-ifmsa-ink tabular-nums">139</p>
+            <p class="text-[11px] font-semibold text-neutral-500">NMOs</p>
+          </div>
+          <div class="rounded-xl bg-white border border-neutral-200/75 py-3 px-2">
+            <p class="text-lg sm:text-xl font-extrabold text-ifmsa-ink tabular-nums">1.3M+</p>
+            <p class="text-[11px] font-semibold text-neutral-500">Students</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 lg:mt-0 lg:col-span-7">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="IFMSA Exchange regions">
+          {regions.map((r, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-ex-region-tab={r.id}
+              class:list={[
+                'min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sc-scope',
+                idx === 0
+                  ? 'bg-sc-scope text-white shadow-sm'
+                  : 'bg-white text-ifmsa-ink border border-neutral-200/80 hover:border-sc-scope/50',
+              ]}
+            >
+              {r.name.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-white border border-neutral-200/80 p-6 sm:p-7">
+          {regions.map((r, idx) => (
+            <div data-ex-region-panel={r.id} hidden={idx !== 0}>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xl font-extrabold text-ifmsa-ink">{r.name}</h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 text-sc-scope border border-sky-200/70 text-[11px] font-bold">
+                  {r.badge}
+                </span>
+              </div>
+              <p class="mt-2 text-sm font-semibold text-sc-score">{r.tagline}</p>
+              <p class="mt-2.5 text-[14.5px] text-neutral-700 leading-relaxed">
+                {r.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    // 5-Region Explorer
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-ex-region-tab]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-ex-region-panel]'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var id = tab.getAttribute('data-ex-region-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('bg-sc-scope', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('shadow-sm', active);
+          t.classList.toggle('bg-white', !active);
+          t.classList.toggle('text-ifmsa-ink', !active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-neutral-200/80', !active);
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-ex-region-panel') !== id;
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,807 @@
+---
+import scCardImage from '../assets/standing-committees.webp';
+import exchangeCardImage from '../assets/exchange.webp';
+import EgyptMap from './ui/EgyptMap.astro';
+import LegacyTimeline from './ui/LegacyTimeline.astro';
+import { withBase } from '../utils/routes';
+
+interface Props {
+  basePath?: string;
+}
+
+const { basePath = '/v2.1' } = Astro.props;
+
+const heroVisual =
+  'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/cover-final-1024x505-1603x763.png.webp';
+const whoWeAreImage =
+  'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/IMG_2216-1024x683-689x372.jpeg.webp';
+const supportDivisionsImage =
+  'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/2cfbf3a0-441c-4dd8-bb1e-69bb17732a9e.png.webp';
+
+const stats = [
+  { value: '1969', label: 'Founded' },
+  { value: '80,000+', label: 'Medical Students' },
+  { value: '40', label: 'Local Committees' },
+  { value: '15,000+', label: 'Annual Exchanges' },
+];
+
+const standingCommittees = [
+  { code: 'SCOPH', href: '/standing-committees/scoph/', badgeClass: 'bg-sc-scoph text-white' },
+  { code: 'SCORA', href: '/standing-committees/scora/', badgeClass: 'bg-sc-scora text-white' },
+  { code: 'SCOME', href: '/standing-committees/scome/', badgeClass: 'bg-sc-scome text-white ring-1 ring-white/25' },
+  { code: 'SCORP', href: '/standing-committees/scorp/', badgeClass: 'bg-sc-scorp text-white' },
+];
+
+const exchangePrograms = [
+  { code: 'SCOPE', href: '/exchange/', badgeClass: 'bg-sc-scope text-white' },
+  { code: 'SCORE', href: '/exchange/', badgeClass: 'bg-sc-score text-white' },
+];
+
+const supportDivisions = [
+  { code: 'CBSD', href: '/support-divisions/cbsd/' },
+  { code: 'PSD', href: '/support-divisions/psd/' },
+  { code: 'PNSD', href: '/support-divisions/pnsd/' },
+  { code: 'FSD', href: '/support-divisions/fsd/' },
+  { code: 'RSD', href: '/support-divisions/rsd/' },
+];
+
+const partners = [
+  {
+    name: 'Ministry of Health and Population',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/ministry-logo.png',
+  },
+  {
+    name: 'World Health Organization',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/WHO-logo-300x300.png',
+  },
+  {
+    name: 'IOM — UN Migration',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/IOM_Logo-768x384.png',
+  },
+  {
+    name: 'UNAIDS | SDG',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/UNAIDS-SDG-2019_en-768x114.png',
+  },
+  {
+    name: 'CARE Egypt Foundation',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/CARE-Egypt_secondary-1-768x425.png',
+  },
+  {
+    name: 'Misr Foundation for Health and Sustainable Development',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/mf.png',
+  },
+  {
+    name: 'Love Matters',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/icon_tw_lovematters_india_en-768x384.png',
+  },
+  {
+    name: 'RA Partner',
+    src: 'https://www.ifmsa-egypt.org.eg/wp-content/uploads/2023/02/download-2.png',
+  },
+];
+
+const manifestoWords: { text: string; accent?: boolean }[] = [
+  { text: 'Since' },
+  { text: '1969,', accent: true },
+  { text: 'IFMSA-Egypt', accent: true },
+  { text: 'has' },
+  { text: 'connected' },
+  { text: 'more' },
+  { text: 'than' },
+  { text: '80,000+', accent: true },
+  { text: 'future' },
+  { text: 'physicians' },
+  { text: 'across' },
+  { text: '40', accent: true },
+  { text: 'Local' },
+  { text: 'Committees' },
+  { text: 'to' },
+  { text: 'lead' },
+  { text: 'public' },
+  { text: 'health,' },
+  { text: 'global' },
+  { text: 'exchanges,' },
+  { text: 'and' },
+  { text: 'student-driven' },
+  { text: 'change.' },
+];
+---
+
+<!-- Section 1: Bold Obsidian-Crimson Interactive Hero with 40-Node Energy Network & 3D Illuminated Logo Stage -->
+<section
+  id="v21-hero"
+  class="relative overflow-hidden bg-gradient-to-br from-[#140306] via-[#680C12] to-[#B71F24] text-white min-h-[calc(100svh-72px)] lg:min-h-0 flex flex-col justify-between"
+>
+  <!-- High-visibility Interactive 40-node energy network canvas -->
+  <canvas
+    id="ifmsa-hero-canvas"
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-45 lg:opacity-85"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Architectural grid & dramatic spotlight blooms -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.06]"
+    style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 64px 64px;"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="ifmsa-ambient-orb pointer-events-none absolute right-[8%] top-[18%] w-[520px] h-[520px] rounded-full bg-red-400/25 blur-[110px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -left-24 bottom-0 w-[440px] h-[440px] rounded-full bg-black/50 blur-[90px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-6 sm:pt-12 sm:pb-8 lg:pt-11 lg:pb-8 flex-1 flex items-center">
+    <div class="grid gap-8 lg:gap-10 lg:grid-cols-12 items-center w-full">
+      <!-- Left: Bold Editorial Typography & CTAs -->
+      <div class="lg:col-span-6">
+        <div
+          data-hero-enter
+          class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/30 ring-1 ring-white/25 backdrop-blur-md text-[11px] font-bold uppercase tracking-[0.18em] text-red-50 shadow-lg"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true"></span>
+          <span>Est. 1969 · Official National Member Organization</span>
+        </div>
+
+        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[52px] xl:text-[60px] font-extrabold tracking-tight leading-[1.04] text-white">
+          <span class="ifmsa-line-mask">
+            <span data-hero-line class="block">Egypt&rsquo;s Leading</span>
+          </span>
+          <span class="ifmsa-line-mask">
+            <span data-hero-line class="block">Medical Student</span>
+          </span>
+          <span class="ifmsa-line-mask">
+            <span data-hero-line class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-red-100 to-orange-200">
+              Movement.
+            </span>
+          </span>
+        </h1>
+
+        <p data-hero-enter class="mt-6 text-base sm:text-lg text-red-50/92 leading-relaxed max-w-xl font-normal">
+          Representing <strong class="font-bold text-white">80,000+ future physicians</strong> across <strong class="font-bold text-white">40 Local Committees</strong> — connecting Egypt to 1.3 million medical students worldwide.
+        </p>
+
+        <div data-hero-enter class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+          <a
+            href={withBase('/about-us/', basePath)}
+            class="ifmsa-btn ifmsa-btn-shine group inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-full bg-white text-ifmsa-red-dark text-sm font-extrabold tracking-wide hover:bg-neutral-100 shadow-2xl shadow-black/35 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#680C12]"
+          >
+            <span>Explore Our Story</span>
+            <svg class="ifmsa-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href={withBase('/exchange/', basePath)}
+            class="ifmsa-btn ifmsa-btn-shine inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-full bg-black/55 backdrop-blur-md text-white text-sm font-extrabold tracking-wide hover:bg-ifmsa-black shadow-2xl shadow-black/35 ring-1 ring-white/25 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#680C12]"
+          >
+            <span>Discover Exchange</span>
+          </a>
+        </div>
+
+        <p data-hero-enter class="mt-5 hidden sm:flex items-center gap-2 text-xs font-medium text-red-100/85">
+          <span>Press</span>
+          <kbd class="px-2 py-0.5 rounded bg-black/35 ring-1 ring-white/25 text-[11px] font-bold text-white">⌘K</kbd>
+          <span>anywhere to jump to any committee or official.</span>
+        </p>
+      </div>
+
+      <!-- Right: GSAP Interactive 3D-Tilt Illuminated Stage + Official IFMSA-Egypt Logo Visual -->
+      <div class="lg:col-span-6 relative">
+        <div
+          data-hero-stage
+          class="relative rounded-3xl p-2 bg-gradient-to-br from-white/30 via-white/10 to-red-400/20 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.65)] ring-1 ring-white/25 backdrop-blur-sm will-change-transform"
+        >
+          <div class="relative rounded-2xl overflow-hidden bg-ifmsa-red-deep">
+            <img
+              src={heroVisual}
+              alt="IFMSA-Egypt — Welcome to a new era of our online presence"
+              width="1603"
+              height="763"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto object-cover aspect-[1603/763] block"
+            />
+            <!-- Subtle specular glare following cursor -->
+            <div
+              data-hero-glare
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+              style="background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.22), transparent 60%);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Floating Glass Telemetry Badge 1 (Top-Right) -->
+        <div
+          data-hero-float="1"
+          class="hidden sm:flex items-center gap-3 absolute -top-6 -right-3 lg:-right-5 px-4 py-2.5 rounded-2xl bg-[#0B0B0F]/88 backdrop-blur-md ring-1 ring-white/25 shadow-2xl shadow-black/50"
+        >
+          <span class="w-8 h-8 rounded-xl bg-ifmsa-red flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 014 9 15 15 0 01-4 9 15 15 0 01-4-9 15 15 0 014-9z" />
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-red-300">Global IFMSA Network</p>
+            <p class="text-xs font-extrabold text-white">1.3M+ Students · 130 Countries</p>
+          </div>
+        </div>
+
+        <!-- Floating Glass Telemetry Badge 2 (Bottom-Left) -->
+        <div
+          data-hero-float="2"
+          class="hidden sm:flex items-center gap-3 absolute -bottom-6 left-4 lg:left-6 px-4 py-2.5 rounded-2xl bg-[#0B0B0F]/88 backdrop-blur-md ring-1 ring-white/25 shadow-2xl shadow-black/50"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_10px_#34d399]" aria-hidden="true"></span>
+          <div class="leading-tight">
+            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-300">Active Nationwide</p>
+            <p class="text-xs font-extrabold text-white">40 Local Committees · 24 Governorates</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integrated Glass Metric Counter Cards -->
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {stats.map((stat) => (
+        <div
+          data-hero-stat
+          class="rounded-2xl bg-black/28 backdrop-blur-md ring-1 ring-white/15 p-3.5 sm:p-4 lg:p-4 relative overflow-hidden"
+        >
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-ifmsa-red via-red-400 to-transparent" aria-hidden="true"></div>
+          <span
+            class="block text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white tabular-nums"
+            data-count-up={stat.value !== '1969' ? stat.value : undefined}
+          >
+            {stat.value}
+          </span>
+          <span class="mt-1 block text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-red-100/85">
+            {stat.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: "Who we are" Full-Width 50/50 Split -->
+<section class="w-full">
+  <div class="grid lg:grid-cols-2">
+    <div class="group relative overflow-hidden bg-neutral-900 min-h-[300px] sm:min-h-[400px] lg:min-h-[500px]">
+      <img
+        src={whoWeAreImage}
+        alt="IFMSA-Egypt medical students gathered at the 13th Winter Camp"
+        width="689"
+        height="372"
+        loading="lazy"
+        decoding="async"
+        data-film-develop
+        class="ifmsa-film w-full h-full object-cover object-center"
+      />
+    </div>
+
+    <div class="bg-ifmsa-surface flex items-center px-6 py-14 sm:px-12 sm:py-16 lg:px-20 lg:py-20">
+      <div class="max-w-xl" data-reveal>
+        <div class="w-12 h-1 bg-ifmsa-red" aria-hidden="true"></div>
+        <h2 class="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight text-ifmsa-red">
+          Who we are
+        </h2>
+        <p class="mt-5 text-[16px] sm:text-[17px] text-ifmsa-ink/85 leading-[1.7]">
+          The International Federation of Medical Students Associations &ndash; Egypt (IFMSA-Egypt), founded in 1969, is a non-political and non-profit student-run organization. It represents, connects and engages every day with an inspiring and engaging network of 80,000+ medical students from 40 Local Committees all over Egypt.
+        </p>
+        <div class="mt-8">
+          <a
+            href={withBase('/about-us/', basePath)}
+            class="ifmsa-btn group inline-flex items-center gap-2 min-h-[46px] rounded-full bg-ifmsa-black text-white px-7 py-3 text-sm font-semibold hover:bg-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red focus:ring-offset-2 focus:ring-offset-ifmsa-surface"
+          >
+            <span>Read More</span>
+            <svg class="ifmsa-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Signature Moment — Scroll-Scrubbed Manifesto Word Highlight -->
+<section id="ifmsa-manifesto" class="w-full bg-white border-y border-neutral-200/70">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-32">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-ifmsa-red mb-6 flex items-center gap-3">
+      <span class="inline-block w-8 h-[2px] bg-ifmsa-red shrink-0" aria-hidden="true"></span>
+      <span>Our National Impact</span>
+    </p>
+    <h2
+      data-manifesto-text
+      class="text-2xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.22]"
+    >
+      {manifestoWords.map((w, i) => (
+        <>
+          <span
+            data-m-word
+            class:list={['ifmsa-word', w.accent && 'ifmsa-word--accent']}
+          >{w.text}</span>{i < manifestoWords.length - 1 ? ' ' : ''}
+        </>
+      ))}
+    </h2>
+  </div>
+</section>
+
+<!-- Section 4: Accurate 27-Governorate Interactive Map of All 40 Official Local Committees -->
+<EgyptMap />
+
+<!-- Section 5: "Since 1969" GSAP Interactive Legacy Timeline -->
+<LegacyTimeline />
+
+<!-- Section 6: Three Edge-to-Edge Dark-Photo Pillar Cards -->
+<section class="w-full">
+  <div class="grid md:grid-cols-3">
+    <!-- Card 1: Our Standing Committees -->
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 0ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black"
+    >
+      <img
+        src={scCardImage.src}
+        alt="IFMSA-Egypt Standing Committees"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-ifmsa-red-deep/35"
+        aria-hidden="true"
+      ></div>
+      <div class="relative z-10 flex flex-col h-full justify-end p-8 lg:p-11">
+        <div class="w-10 h-[3px] bg-ifmsa-red mb-4" aria-hidden="true"></div>
+        <h3 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white">
+          Our Standing Committees
+        </h3>
+        <p class="mt-3 text-[15px] text-white/90 leading-relaxed min-h-[4.6em]">
+          IFMSA-Egypt has six standing committees that focus on the most important health-related issues for medical students.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {standingCommittees.map((sc) => (
+            <a
+              href={withBase(sc.href, basePath)}
+              class:list={[
+                'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide hover:brightness-110 transition-all',
+                sc.badgeClass,
+              ]}
+            >
+              {sc.code}
+            </a>
+          ))}
+        </div>
+        <div class="mt-7">
+          <a
+            href={withBase('/standing-committees/', basePath)}
+            class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            <span>Read More</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2: Exchange -->
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 90ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black border-y md:border-y-0 md:border-x border-white/10"
+    >
+      <img
+        src={exchangeCardImage.src}
+        alt="IFMSA-Egypt Exchange Program"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-ifmsa-red-deep/35"
+        aria-hidden="true"
+      ></div>
+      <div class="relative z-10 flex flex-col h-full justify-end p-8 lg:p-11">
+        <div class="w-10 h-[3px] bg-sc-scope mb-4" aria-hidden="true"></div>
+        <h3 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white">
+          Exchange
+        </h3>
+        <p class="mt-3 text-[15px] text-white/90 leading-relaxed min-h-[4.6em]">
+          Each year, more than 15,000 medical students embark on a journey to explore health care delivery and health systems in different cultural and social settings.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {exchangePrograms.map((ex) => (
+            <a
+              href={withBase(ex.href, basePath)}
+              class:list={[
+                'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide hover:brightness-110 transition-all',
+                ex.badgeClass,
+              ]}
+            >
+              {ex.code}
+            </a>
+          ))}
+        </div>
+        <div class="mt-7">
+          <a
+            href={withBase('/exchange/', basePath)}
+            class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            <span>Read More</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3: Our Support Divisions -->
+    <article
+      data-reveal
+      data-spotlight
+      style="--reveal-delay: 180ms"
+      class="group relative overflow-hidden min-h-[460px] lg:min-h-[540px] flex flex-col justify-end bg-ifmsa-black"
+    >
+      <img
+        src={supportDivisionsImage}
+        alt="IFMSA-Egypt Support Divisions"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-ifmsa-red-deep/35"
+        aria-hidden="true"
+      ></div>
+      <div class="relative z-10 flex flex-col h-full justify-end p-8 lg:p-11">
+        <div class="w-10 h-[3px] bg-white mb-4" aria-hidden="true"></div>
+        <h3 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white">
+          Our Support Divisions
+        </h3>
+        <p class="mt-3 text-[15px] text-white/90 leading-relaxed min-h-[4.6em]">
+          IFMSA-Egypt has five supporting divisions that work to support the work of the standing committees and the organisation as a whole.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {supportDivisions.map((sd) => (
+            <a
+              href={withBase(sd.href, basePath)}
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-white/15 text-white ring-1 ring-white/30 hover:bg-white hover:text-ifmsa-ink transition-all backdrop-blur-xs"
+            >
+              {sd.code}
+            </a>
+          ))}
+        </div>
+        <div class="mt-7">
+          <a
+            href={withBase('/support-divisions/', basePath)}
+            class="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-ifmsa-black text-white ring-1 ring-white/25 px-6 py-2.5 text-sm font-semibold hover:bg-ifmsa-red hover:ring-ifmsa-red active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            <span>Read More</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Section 7: Full-Width Crimson "Our Partners" Band + Full-Color Static 4x2 Grid -->
+<section class="w-full bg-white">
+  <div class="w-full bg-ifmsa-red py-6 sm:py-7 px-4 text-center">
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+      Our Partners
+    </h2>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 py-16 sm:py-20">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8">
+      {partners.map((partner, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${Math.min(idx * 45, 315)}ms`}
+          class="ifmsa-partner-card flex items-center justify-center h-28 sm:h-32 rounded-xl bg-white border border-neutral-200/80 p-5"
+        >
+          <img
+            src={partner.src}
+            alt={partner.name}
+            loading="lazy"
+            decoding="async"
+            class="max-h-16 sm:max-h-20 w-auto object-contain"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  const hero = document.getElementById('v21-hero');
+  const reduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFine =
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (hero && !reduced) {
+    // 1. GSAP Choreographed Hero Entrance
+    const lines = hero.querySelectorAll('[data-hero-line]');
+    const enters = hero.querySelectorAll('[data-hero-enter]');
+    const stage = hero.querySelector<HTMLElement>('[data-hero-stage]');
+    const floats = hero.querySelectorAll('[data-hero-float]');
+    const stats = hero.querySelectorAll('[data-hero-stat]');
+
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    if (lines.length) {
+      tl.from(lines, { yPercent: 110, duration: 0.78, stagger: 0.08 }, 0);
+    }
+    if (enters.length) {
+      tl.from(enters, { y: 20, opacity: 0, duration: 0.62, stagger: 0.07 }, 0.14);
+    }
+    if (stage) {
+      tl.from(stage, { scale: 0.93, y: 24, opacity: 0, duration: 0.9 }, 0.08);
+    }
+    if (floats.length) {
+      tl.from(floats, { scale: 0.88, y: 18, opacity: 0, duration: 0.7, stagger: 0.12 }, 0.35);
+    }
+    if (stats.length) {
+      tl.from(stats, { y: 22, opacity: 0, duration: 0.6, stagger: 0.07 }, 0.32);
+    }
+
+    // 2. Gentle Independent Floating on Telemetry Badges
+    const f1 = hero.querySelector('[data-hero-float="1"]');
+    const f2 = hero.querySelector('[data-hero-float="2"]');
+    if (f1) {
+      gsap.to(f1, { y: -7, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    }
+    if (f2) {
+      gsap.to(f2, { y: 7, duration: 3.3, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.4 });
+    }
+
+    // 3. Interactive GSAP 3D-Tilt Illuminated Stage (fine pointer desktop only)
+    const glare = hero.querySelector<HTMLElement>('[data-hero-glare]');
+    if (isFine && stage) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const rx = (e.clientX - r.left) / r.width;
+        const ry = (e.clientY - r.top) / r.height;
+        const rotY = (rx - 0.5) * 14;
+        const rotX = (0.5 - ry) * 11;
+        gsap.to(stage, {
+          rotationX: rotX,
+          rotationY: rotY,
+          transformPerspective: 1000,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+        if (glare) {
+          glare.style.setProperty('--gx', `${rx * 100}%`);
+          glare.style.setProperty('--gy', `${ry * 100}%`);
+          glare.style.opacity = '1';
+        }
+      }, { passive: true });
+
+      stage.addEventListener('pointerleave', () => {
+        gsap.to(stage, {
+          rotationX: 0,
+          rotationY: 0,
+          duration: 0.7,
+          ease: 'elastic.out(1, 0.5)',
+          overwrite: 'auto',
+        });
+        if (glare) glare.style.opacity = '0';
+      }, { passive: true });
+    }
+  }
+</script>
+
+<script is:inline>
+  (function () {
+    var prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    // Bold 37-Node Energy Constellation Canvas with Travelling Light Pulses
+    var canvas = document.getElementById('ifmsa-hero-canvas');
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext('2d');
+      var nodes = [];
+      var pulses = [];
+      var w = 0;
+      var h = 0;
+      var pointer = { x: -9999, y: -9999 };
+      var isFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      function resizeCanvas() {
+        var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
+        w = canvas.width = Math.max(300, Math.floor(rect.width));
+        h = canvas.height = Math.max(300, Math.floor(rect.height));
+        nodes = [];
+        for (var i = 0; i < 40; i++) {
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.48,
+            vy: (Math.random() - 0.5) * 0.48,
+            r: 2.0 + Math.random() * 2.2,
+            accent: i % 4 === 0,
+          });
+        }
+        pulses = [];
+        for (var k = 0; k < 10; k++) {
+          pulses.push({
+            a: Math.floor(Math.random() * 40),
+            b: Math.floor(Math.random() * 40),
+            t: Math.random(),
+            speed: 0.008 + Math.random() * 0.012,
+          });
+        }
+      }
+
+      if (isFine && canvas.parentElement) {
+        canvas.parentElement.addEventListener('pointermove', function (e) {
+          var r = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - r.left;
+          pointer.y = e.clientY - r.top;
+        }, { passive: true });
+        canvas.parentElement.addEventListener('pointerleave', function () {
+          pointer.x = -9999;
+          pointer.y = -9999;
+        }, { passive: true });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Luminous connecting filaments
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          for (var j = i + 1; j < nodes.length; j++) {
+            var m = nodes[j];
+            var dx = n.x - m.x;
+            var dy = n.y - m.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 165) {
+              var alpha = (1 - dist / 165) * 0.28;
+              ctx.strokeStyle = 'rgba(255,220,215,' + alpha.toFixed(3) + ')';
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Cursor attraction filament glow
+          var pdx = n.x - pointer.x;
+          var pdy = n.y - pointer.y;
+          var pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+          if (pdist < 200) {
+            var palpha = (1 - pdist / 200) * 0.65;
+            ctx.strokeStyle = 'rgba(255,255,255,' + palpha.toFixed(3) + ')';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+
+          // Soft halo + crisp node core
+          ctx.fillStyle = n.accent ? 'rgba(251,146,60,0.28)' : 'rgba(255,255,255,0.22)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = n.accent ? 'rgba(253,186,116,0.95)' : 'rgba(255,255,255,0.88)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Travelling energy pulses along network lines
+        for (var p = 0; p < pulses.length; p++) {
+          var pulse = pulses[p];
+          var na = nodes[pulse.a];
+          var nb = nodes[pulse.b];
+          if (!na || !nb) continue;
+          pulse.t += pulse.speed;
+          if (pulse.t >= 1) {
+            pulse.t = 0;
+            pulse.a = pulse.b;
+            pulse.b = Math.floor(Math.random() * nodes.length);
+          }
+          var px = na.x + (nb.x - na.x) * pulse.t;
+          var py = na.y + (nb.y - na.y) * pulse.t;
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.beginPath();
+          ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        window.requestAnimationFrame(draw);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      draw();
+    }
+
+    // Film-develop archival photo reveal
+    var filmImgs = document.querySelectorAll('[data-film-develop]');
+    if (filmImgs.length && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('ifmsa-js-film');
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-developed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      filmImgs.forEach(function (img) {
+        io.observe(img);
+      });
+    }
+
+    // Scroll-scrubbed Manifesto word highlight
+    var section = document.getElementById('ifmsa-manifesto');
+    var words = section ? Array.prototype.slice.call(section.querySelectorAll('[data-m-word]')) : [];
+    if (!section || !words.length) return;
+
+    document.documentElement.classList.add('ifmsa-js-manifesto');
+    var ticking = false;
+
+    function updateManifesto() {
+      ticking = false;
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var start = vh * 0.88;
+      var end = vh * 0.22;
+      var progress = (start - rect.top) / (start - end);
+      if (progress < 0) progress = 0;
+      if (progress > 1) progress = 1;
+      var litCount = Math.round(progress * words.length);
+      for (var i = 0; i < words.length; i++) {
+        words[i].classList.toggle('is-lit', i < litCount);
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateManifesto);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateManifesto();
+  })();
+</script>
