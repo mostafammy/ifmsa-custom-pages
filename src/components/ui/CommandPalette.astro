@@ -1,181 +1,21 @@
 ---
-import { TEAM_2025_2026 } from '../../data/about';
-import { ALUMNI_TERMS } from '../../data/alumni';
-import { withBase } from '../../utils/routes';
+import { PAGE_COMMAND_ITEMS } from '../../utils/command-index';
 
 interface Props {
   basePath?: string;
 }
 
 const { basePath = '/v2' } = Astro.props;
-
-interface CommandItem {
-  title: string;
-  subtitle: string;
-  category: 'Page' | 'Standing Committee' | 'Support Division' | 'Official' | 'Alumni';
-  href: string;
-  badgeColor: string;
-  keywords?: string;
-}
-
-const pageItems: CommandItem[] = [
-  {
-    title: 'Home',
-    subtitle: 'IFMSA-Egypt — Inspiring Medical Students Since 1969',
-    category: 'Page',
-    href: withBase('/', basePath),
-    badgeColor: 'bg-ifmsa-red text-white',
-    keywords: 'index main start homepage',
-  },
-  {
-    title: 'About Us',
-    subtitle: 'History, vision, mission, local committees & 2025–2026 team',
-    category: 'Page',
-    href: withBase('/about-us/', basePath),
-    badgeColor: 'bg-ifmsa-red text-white',
-    keywords: 'brief vision mission team officials local committees',
-  },
-  {
-    title: 'Exchange (SCOPE & SCORE)',
-    subtitle: 'Clinical & research exchanges across 100 countries',
-    category: 'Page',
-    href: withBase('/exchange/', basePath),
-    badgeColor: 'bg-sc-scope text-white',
-    keywords: 'scope score incoming outgoing clerkship testimonials',
-  },
-  {
-    title: 'Standing Committees Hub',
-    subtitle: 'Explore SCOPH, SCORA, SCOME, and SCORP',
-    category: 'Page',
-    href: withBase('/standing-committees/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'committees pillars',
-  },
-  {
-    title: 'SCOPH — Public Health',
-    subtitle: 'Climate change, BGH, NCDs, mental health & international workshops',
-    category: 'Standing Committee',
-    href: withBase('/standing-committees/scoph/', basePath),
-    badgeColor: 'bg-sc-scoph text-white',
-    keywords: 'orange public health scoph phlt',
-  },
-  {
-    title: 'SCORA — Sexual & Reproductive Health',
-    subtitle: 'Anti-FGM, Family Planning, GBV, HIV/AIDS & SXC exchange',
-    category: 'Standing Committee',
-    href: withBase('/standing-committees/scora/', basePath),
-    badgeColor: 'bg-sc-scora text-white',
-    keywords: 'red srhr scora sxc ipet ipas tacse',
-  },
-  {
-    title: 'SCOME — Medical Education',
-    subtitle: 'Better Medical Education, Skilled Practitioners & EBM',
-    category: 'Standing Committee',
-    href: withBase('/standing-committees/scome/', basePath),
-    badgeColor: 'bg-sc-scome text-white',
-    keywords: 'black medical education scome ebm bls',
-  },
-  {
-    title: 'SCORP — Human Rights & Peace',
-    subtitle: 'Health Equity, GBV & Gender Equity, Together Against Stigma',
-    category: 'Standing Committee',
-    href: withBase('/standing-committees/scorp/', basePath),
-    badgeColor: 'bg-sc-scorp text-white',
-    keywords: 'green human rights peace scorp tas',
-  },
-  {
-    title: 'Support Divisions Hub',
-    subtitle: 'Explore CBSD, PSD, PNSD, FSD, and RSD',
-    category: 'Page',
-    href: withBase('/support-divisions/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'divisions operational backbone',
-  },
-  {
-    title: 'CBSD — Capacity Building',
-    subtitle: 'SRTs, Pre-Winter Camp, CLEOPATrain & the Wave System',
-    category: 'Support Division',
-    href: withBase('/support-divisions/cbsd/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'training capacity building cbsd srt tnt cleopatrain waves',
-  },
-  {
-    title: 'PSD — Projects',
-    subtitle: '3.0M+ combined reach, focus areas, projects & SMART workshop',
-    category: 'Support Division',
-    href: withBase('/support-divisions/psd/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'projects activities impact reach psd smart',
-  },
-  {
-    title: 'PNSD — Publications & New Tech',
-    subtitle: 'Corporate identity, PR, social media & PRACT training',
-    category: 'Support Division',
-    href: withBase('/support-divisions/pnsd/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'publications tech design media pnsd pract',
-  },
-  {
-    title: 'FSD — Fundraising',
-    subtitle: 'Sponsorships, grants, merchandise & budgeting since 2016',
-    category: 'Support Division',
-    href: withBase('/support-divisions/fsd/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'fundraising finance grants sponsors merch fsd',
-  },
-  {
-    title: 'RSD — Research',
-    subtitle: 'National studies, published papers, TNRT & SWGs',
-    category: 'Support Division',
-    href: withBase('/support-divisions/rsd/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'research papers doi rsd tnrt swg',
-  },
-  {
-    title: 'Alumni Archive (2020–2025)',
-    subtitle: 'Search all 87 past and current Teams of Officials',
-    category: 'Page',
-    href: withBase('/alumni/', basePath),
-    badgeColor: 'bg-ifmsa-black text-white',
-    keywords: 'alumni past teams officials archive leadership',
-  },
-];
-
-const officialItems: CommandItem[] = [];
-
-for (const group of TEAM_2025_2026) {
-  for (const member of group.members) {
-    officialItems.push({
-      title: member.name,
-      subtitle: `${member.role} · 2025–2026 (${group.title})`,
-      category: 'Official',
-      href: `${withBase('/alumni/', basePath)}?q=${encodeURIComponent(member.name)}`,
-      badgeColor: 'bg-ifmsa-red text-white',
-      keywords: `${member.role} ${group.title} 2025 2026 current`,
-    });
-  }
-}
-
-for (const term of ALUMNI_TERMS) {
-  for (const group of term.groups) {
-    for (const member of group.members) {
-      officialItems.push({
-        title: member.name,
-        subtitle: `${member.role} · ${term.label}`,
-        category: 'Alumni',
-        href: `${withBase('/alumni/', basePath)}?q=${encodeURIComponent(member.name)}`,
-        badgeColor: 'bg-neutral-700 text-white',
-        keywords: `${member.role} ${group.title} ${term.label}`,
-      });
-    }
-  }
-}
-
-const commandIndex = [...pageItems, ...officialItems];
+const isWpProd = process.env.NODE_ENV === 'production';
+const indexUrl = isWpProd
+  ? '/wp-content/plugins/ifmsa-custom-pages/dist/cmd-index.json'
+  : '/cmd-index.json';
 ---
 
 <div
   id="ifmsa-cmd-modal"
+  data-base-path={basePath}
+  data-index-url={indexUrl}
   role="dialog"
   aria-modal="true"
   aria-label="Quick search and navigation"
@@ -231,7 +71,7 @@ const commandIndex = [...pageItems, ...officialItems];
     id="ifmsa-cmd-data"
     type="application/json"
     is:inline
-    set:html={JSON.stringify(commandIndex).replace(/</g, '\\u003c')}
+    set:html={JSON.stringify(PAGE_COMMAND_ITEMS).replace(/</g, '\\u003c')}
   />
 </div>
 
@@ -246,6 +86,9 @@ const commandIndex = [...pageItems, ...officialItems];
     var trigger = document.getElementById('ifmsa-cmd-trigger');
     if (!modal || !input || !list) return;
 
+    var basePath = (modal.getAttribute('data-base-path') || '').replace(/\/+$/, '');
+    var indexUrl = modal.getAttribute('data-index-url') || '/cmd-index.json';
+
     var items = [];
     try {
       items = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
@@ -253,8 +96,36 @@ const commandIndex = [...pageItems, ...officialItems];
       items = [];
     }
 
+    var loadPromise = null;
     var currentResults = [];
     var activeIndex = 0;
+
+    function resolveHref(path) {
+      if (!path) return basePath ? basePath + '/' : '/';
+      if (/^(https?:|mailto:|tel:|#)/i.test(path)) return path;
+      var cleanPath = path.charAt(0) === '/' ? path : '/' + path;
+      if (!basePath) return cleanPath;
+      return cleanPath === '/' ? basePath + '/' : basePath + cleanPath;
+    }
+
+    function ensureFullIndex() {
+      if (loadPromise) return loadPromise;
+      loadPromise = fetch(indexUrl, { credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('index fetch failed');
+          return res.json();
+        })
+        .then(function (fullItems) {
+          if (Array.isArray(fullItems) && fullItems.length) {
+            items = fullItems;
+            if (!modal.hidden) render(input.value);
+          }
+        })
+        .catch(function () {
+          loadPromise = null;
+        });
+      return loadPromise;
+    }
 
     function esc(s) {
       return String(s || '')
@@ -300,7 +171,7 @@ const commandIndex = [...pageItems, ...officialItems];
             '" data-cmd-idx="' +
             idx +
             '" href="' +
-            esc(item.href) +
+            esc(resolveHref(item.href)) +
             '" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors ' +
             (isAct ? 'bg-ifmsa-surface' : 'hover:bg-ifmsa-surface/70') +
             '">' +
@@ -340,6 +211,7 @@ const commandIndex = [...pageItems, ...officialItems];
       document.body.style.overflow = 'hidden';
       input.value = '';
       render('');
+      ensureFullIndex();
       window.setTimeout(function () { input.focus(); }, 10);
     }
 
@@ -374,7 +246,7 @@ const commandIndex = [...pageItems, ...officialItems];
         updateHighlight();
       } else if (e.key === 'Enter' && currentResults[activeIndex]) {
         e.preventDefault();
-        window.location.href = currentResults[activeIndex].href;
+        window.location.href = resolveHref(currentResults[activeIndex].href);
       }
     });
 

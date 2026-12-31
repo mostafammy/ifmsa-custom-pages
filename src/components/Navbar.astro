@@ -116,7 +116,7 @@ const activePath = normalize(currentPath);
       </nav>
 
       <div class="flex items-center gap-2">
-        {basePath === '/v2' && (
+        {basePath.startsWith('/v2') && (
           <button
             id="ifmsa-cmd-trigger"
             type="button"
@@ -136,51 +136,62 @@ const activePath = normalize(currentPath);
         <button
           id="ifmsa-nav-toggle"
           type="button"
-          class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md border border-neutral-200 text-ifmsa-ink hover:border-ifmsa-red hover:text-ifmsa-red focus:outline-none focus:ring-2 focus:ring-ifmsa-red transition-colors"
+          class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-neutral-200 bg-white text-ifmsa-ink hover:border-ifmsa-red/60 hover:text-ifmsa-red active:scale-95 focus:outline-none focus:ring-2 focus:ring-ifmsa-red transition-[border-color,color,transform,background-color] duration-150 cursor-pointer"
           aria-controls="ifmsa-mobile-menu"
           aria-expanded="false"
           aria-label="Toggle navigation menu"
         >
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+          <span class="ifmsa-burger-lines" aria-hidden="true">
+            <span class="ifmsa-burger-line"></span>
+            <span class="ifmsa-burger-line"></span>
+            <span class="ifmsa-burger-line"></span>
+          </span>
         </button>
       </div>
     </div>
   </div>
   <div class="ifmsa-scroll-progress" id="ifmsa-scroll-progress" aria-hidden="true"></div>
 
+  <div
+    id="ifmsa-mobile-backdrop"
+    class="ifmsa-mobile-backdrop lg:hidden"
+    aria-hidden="true"
+  ></div>
+
   <nav
     id="ifmsa-mobile-menu"
-    class="hidden lg:hidden border-t border-neutral-200 bg-white shadow-xl max-h-[calc(100vh-72px)] overflow-y-auto"
+    class="ifmsa-mobile-drawer lg:hidden"
     aria-label="Mobile Navigation"
+    aria-hidden="true"
+    inert
   >
-    <div class="px-4 py-4 space-y-1">
-      {NAV_ITEMS.map((item) => {
+    <div class="px-4 pt-3 pb-6 space-y-1">
+      {NAV_ITEMS.map((item, idx) => {
         const isExactActive = activePath === normalize(item.href);
+        const isSectionActive =
+          isExactActive ||
+          (item.children?.some((child) => activePath === normalize(child.href)) ?? false);
         return (
-          <div>
+          <div class="ifmsa-mobile-item" style={`--nav-i: ${idx};`}>
             <a
               href={withBase(item.href, basePath)}
               aria-current={isExactActive ? 'page' : undefined}
               class:list={[
-                'flex items-center min-h-[44px] px-3 rounded-md text-[15px] font-semibold transition-colors',
+                'flex items-center justify-between min-h-[46px] px-3.5 rounded-xl text-[15px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ifmsa-red',
                 isExactActive
-                  ? 'bg-ifmsa-red/10 text-ifmsa-red'
-                  : 'text-ifmsa-ink hover:bg-ifmsa-surface hover:text-ifmsa-red',
+                  ? 'bg-ifmsa-red/10 text-ifmsa-red font-bold'
+                  : isSectionActive
+                    ? 'text-ifmsa-red font-bold hover:bg-ifmsa-surface'
+                    : 'text-ifmsa-ink hover:bg-ifmsa-surface hover:text-ifmsa-red',
               ]}
             >
-              {item.label}
+              <span>{item.label}</span>
+              <svg class="w-4 h-4 opacity-35" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
             </a>
             {item.children && item.children.length > 0 && (
-              <div class="pl-4 mt-1 mb-2 space-y-0.5 border-l-2 border-ifmsa-red/20 ml-3">
+              <div class="pl-3.5 mt-1 mb-2.5 space-y-0.5 border-l-2 border-ifmsa-red/20 ml-4">
                 {item.children.map((child) => {
                   const isChildActive = activePath === normalize(child.href);
                   return (
@@ -188,7 +199,7 @@ const activePath = normalize(currentPath);
                       href={withBase(child.href, basePath)}
                       aria-current={isChildActive ? 'page' : undefined}
                       class:list={[
-                        'flex items-center gap-2 min-h-[44px] px-3 rounded-md text-sm transition-colors',
+                        'flex items-center gap-2.5 min-h-[44px] px-3 rounded-lg text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ifmsa-red',
                         isChildActive
                           ? 'bg-ifmsa-red/8 text-ifmsa-red font-bold'
                           : 'font-medium text-neutral-700 hover:bg-ifmsa-surface hover:text-ifmsa-red',
@@ -217,24 +228,63 @@ const activePath = normalize(currentPath);
   (function () {
     var toggle = document.getElementById('ifmsa-nav-toggle');
     var menu = document.getElementById('ifmsa-mobile-menu');
+    var backdrop = document.getElementById('ifmsa-mobile-backdrop');
     if (!toggle || !menu) return;
 
-    function closeMenu() {
-      menu.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
+    var isOpen = false;
+    var savedOverflow = '';
+
+    function setOpen(next) {
+      if (isOpen === next) return;
+      isOpen = next;
+      toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+      menu.setAttribute('aria-hidden', next ? 'false' : 'true');
+      menu.classList.toggle('is-open', next);
+      if (backdrop) backdrop.classList.toggle('is-open', next);
+
+      if (next) {
+        menu.removeAttribute('inert');
+        savedOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      } else {
+        menu.setAttribute('inert', '');
+        document.body.style.overflow = savedOverflow;
+      }
     }
 
     toggle.addEventListener('click', function () {
-      var isHidden = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !isHidden);
-      toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      setOpen(!isOpen);
+    });
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setOpen(false);
+        toggle.focus();
+      });
+    }
+
+    menu.addEventListener('click', function (e) {
+      var target = e.target;
+      if (target && target.closest && target.closest('a')) {
+        setOpen(false);
+      }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-        closeMenu();
+      if (e.key === 'Escape' && isOpen) {
+        setOpen(false);
         toggle.focus();
       }
     });
+
+    window.addEventListener(
+      'resize',
+      function () {
+        if (window.innerWidth >= 1024 && isOpen) {
+          setOpen(false);
+        }
+      },
+      { passive: true }
+    );
   })();
 </script>

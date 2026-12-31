@@ -18,23 +18,24 @@ const {
   basePath = '',
 } = Astro.props;
 
-const speculationRules =
-  basePath === '/v2'
-    ? JSON.stringify({
-        prefetch: [
-          {
-            source: 'document',
-            where: {
-              and: [
-                { href_matches: '/v2/*' },
-                { not: { href_matches: '/wp-admin/*' } },
-              ],
-            },
-            eagerness: 'moderate',
+const isPreview = basePath.startsWith('/v2');
+
+const speculationRules = isPreview
+  ? JSON.stringify({
+      prefetch: [
+        {
+          source: 'document',
+          where: {
+            and: [
+              { href_matches: `${basePath}/*` },
+              { not: { href_matches: '/wp-admin/*' } },
+            ],
           },
-        ],
-      })
-    : null;
+          eagerness: 'moderate',
+        },
+      ],
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -67,7 +68,7 @@ const speculationRules =
       <slot />
     </main>
     <Footer basePath={basePath} />
-    {basePath === '/v2' && <CommandPalette basePath={basePath} />}
+    {isPreview && <CommandPalette basePath={basePath} />}
 
     <!-- Lightweight GPU-composited Motion Engine -->
     <script is:inline>
