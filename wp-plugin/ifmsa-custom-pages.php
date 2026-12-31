@@ -37,7 +37,7 @@ function ifmsa_cp_get_routes() {
 }
 
 /**
- * Returns the explicit allowlist of virtual /v2/ preview routes.
+ * Returns the explicit allowlist of virtual /v2/, /v2.1/, and dot-free /v2-1/ preview routes.
  *
  * These routes serve compiled Astro HTML directly without requiring dummy
  * WordPress pages in wp-admin, while never affecting unmigrated routes.
@@ -45,23 +45,30 @@ function ifmsa_cp_get_routes() {
  * @return array
  */
 function ifmsa_cp_get_v2_routes() {
-	$routes = array(
-		'v2'                            => 'dist/v2/index.html',
-		'v2/about-us'                   => 'dist/v2/about-us/index.html',
-		'v2/exchange'                   => 'dist/v2/exchange/index.html',
-		'v2/standing-committees'        => 'dist/v2/standing-committees/index.html',
-		'v2/standing-committees/scoph'  => 'dist/v2/standing-committees/scoph/index.html',
-		'v2/standing-committees/scora'  => 'dist/v2/standing-committees/scora/index.html',
-		'v2/standing-committees/scome'  => 'dist/v2/standing-committees/scome/index.html',
-		'v2/standing-committees/scorp'  => 'dist/v2/standing-committees/scorp/index.html',
-		'v2/support-divisions'          => 'dist/v2/support-divisions/index.html',
-		'v2/support-divisions/cbsd'     => 'dist/v2/support-divisions/cbsd/index.html',
-		'v2/support-divisions/psd'      => 'dist/v2/support-divisions/psd/index.html',
-		'v2/support-divisions/pnsd'     => 'dist/v2/support-divisions/pnsd/index.html',
-		'v2/support-divisions/fsd'      => 'dist/v2/support-divisions/fsd/index.html',
-		'v2/support-divisions/rsd'      => 'dist/v2/support-divisions/rsd/index.html',
-		'v2/alumni'                     => 'dist/v2/alumni/index.html',
+	$suffixes = array(
+		''                          => 'index.html',
+		'/about-us'                 => 'about-us/index.html',
+		'/exchange'                 => 'exchange/index.html',
+		'/standing-committees'      => 'standing-committees/index.html',
+		'/standing-committees/scoph' => 'standing-committees/scoph/index.html',
+		'/standing-committees/scora' => 'standing-committees/scora/index.html',
+		'/standing-committees/scome' => 'standing-committees/scome/index.html',
+		'/standing-committees/scorp' => 'standing-committees/scorp/index.html',
+		'/support-divisions'        => 'support-divisions/index.html',
+		'/support-divisions/cbsd'   => 'support-divisions/cbsd/index.html',
+		'/support-divisions/psd'    => 'support-divisions/psd/index.html',
+		'/support-divisions/pnsd'   => 'support-divisions/pnsd/index.html',
+		'/support-divisions/fsd'    => 'support-divisions/fsd/index.html',
+		'/support-divisions/rsd'    => 'support-divisions/rsd/index.html',
+		'/alumni'                   => 'alumni/index.html',
 	);
+
+	$routes = array();
+	foreach ( $suffixes as $suffix => $file ) {
+		$routes[ 'v2' . $suffix ]   = 'dist/v2/' . $file;
+		$routes[ 'v2.1' . $suffix ] = 'dist/v2.1/' . $file;
+		$routes[ 'v2-1' . $suffix ] = 'dist/v2.1/' . $file;
+	}
 
 	return apply_filters( 'ifmsa_cp_v2_routes', $routes );
 }

@@ -110,7 +110,15 @@ class IFMSA_CP_Route_Bridge {
 		}
 
 		$lower = strtolower( $trimmed );
-		if ( 'v2' !== $lower && 0 !== strpos( $lower, 'v2/' ) ) {
+		$is_preview_prefix = (
+			'v2' === $lower ||
+			0 === strpos( $lower, 'v2/' ) ||
+			'v2.1' === $lower ||
+			0 === strpos( $lower, 'v2.1/' ) ||
+			'v2-1' === $lower ||
+			0 === strpos( $lower, 'v2-1/' )
+		);
+		if ( ! $is_preview_prefix ) {
 			return;
 		}
 
